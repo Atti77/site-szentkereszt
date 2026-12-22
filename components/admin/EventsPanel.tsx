@@ -132,46 +132,50 @@ export function EventsPanel({
 
             return (
               <li key={id} className={`${cardClass} overflow-hidden`}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`occurrences-${id}`}
-                  onClick={() => toggleEvent(id)}
-                  className="flex w-full items-center gap-3.5 p-4 text-left transition hover:bg-surface-muted/50 sm:p-5"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-field bg-surface-muted text-primary">
-                    <Icon name={category.icon} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg wrap-anywhere sm:text-xl">{t(event.title, locale)}</h3>
-                      {event.sample && <SampleBadge locale={locale} />}
-                      {cancelledCount > 0 && (
-                        <span className="inline-flex items-center rounded-full bg-danger px-2.5 py-0.5 text-xs font-bold text-surface">
-                          {cancelledCount} {texts.cancelledCount}
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`occurrences-${id}`}
+                    onClick={() => toggleEvent(id)}
+                    className="flex w-full items-center gap-3.5 p-4 text-left font-body font-normal text-text transition hover:bg-surface-muted/50 sm:p-5"
+                  >
+                    <span className="grid size-11 shrink-0 place-items-center rounded-field bg-surface-muted text-primary">
+                      <Icon name={category.icon} />
+                    </span>
+                    <span className="block min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="font-heading text-lg leading-tight font-bold wrap-anywhere text-primary sm:text-xl">
+                          {t(event.title, locale)}
                         </span>
-                      )}
-                    </div>
-                    <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
-                      <span className="inline-flex items-center gap-1.5">
-                        <RepeatIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
-                        {t(ui.submitEvent.repeatOptions[repeat], locale)}
+                        {event.sample && <SampleBadge locale={locale} />}
+                        {cancelledCount > 0 && (
+                          <span className="inline-flex items-center rounded-full bg-danger px-2.5 py-0.5 text-xs font-bold text-surface">
+                            {cancelledCount} {texts.cancelledCount}
+                          </span>
+                        )}
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock aria-hidden="true" className="size-4 shrink-0 text-primary" />
-                        {event.time}
+                      <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
+                        <span className="inline-flex items-center gap-1.5">
+                          <RepeatIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                          {t(ui.submitEvent.repeatOptions[repeat], locale)}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                          {event.time}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 wrap-anywhere">
+                          <MapPin aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                          {t(event.place, locale)}
+                        </span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 wrap-anywhere">
-                        <MapPin aria-hidden="true" className="size-4 shrink-0 text-primary" />
-                        {t(event.place, locale)}
-                      </span>
-                    </p>
-                  </div>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`size-5 shrink-0 text-text-muted transition-transform ${isOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`size-5 shrink-0 text-text-muted transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                </h3>
 
                 {isOpen && (
                   <div id={`occurrences-${id}`} className="border-t border-line bg-background/60 p-4 sm:p-5">
@@ -229,6 +233,7 @@ export function EventsPanel({
                                   >
                                     <RotateCcw aria-hidden="true" className="size-4" />
                                     {texts.restore}
+                                    <span className="sr-only"> – {dateText}</span>
                                   </Button>
                                 ) : (
                                   !isCancelling && (
@@ -239,6 +244,7 @@ export function EventsPanel({
                                     >
                                       <CalendarX2 aria-hidden="true" className="size-4" />
                                       {texts.cancel}
+                                      <span className="sr-only"> – {dateText}</span>
                                     </Button>
                                   )
                                 )}
