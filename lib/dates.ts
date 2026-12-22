@@ -40,6 +40,55 @@ export function nextOccurrence(date: string, repeat: Repeat, from: string): stri
   return addDays(date, Math.ceil(daysPassed / period) * period);
 }
 
+/** True when `target` falls on an occurrence of the event starting at `date`. */
+export function isOccurrenceOf(date: string, repeat: Repeat, target: string): boolean {
+  return nextOccurrence(date, repeat, target) === target;
+}
+
+/** Up to `count` upcoming occurrences on or after `from` (1 for one-time events). */
+export function upcomingOccurrences(date: string, repeat: Repeat, from: string, count: number): string[] {
+  const first = nextOccurrence(date, repeat, from);
+  if (!first || count <= 0) return [];
+  if (repeat === 0) return [first];
+  if (repeat === 3) {
+    const [year, month] = date.split("-").map(Number);
+    const [firstYear, firstMonth] = first.split("-").map(Number);
+    const startOffset = (firstYear - year) * 12 + firstMonth - month;
+    return Array.from({ length: count }, (_, index) => addMonths(date, startOffset + index));
+  }
+  const period = repeat * 7;
+  return Array.from({ length: count }, (_, index) => addDays(first, index * period));
+}
+
+/** The first occurrence on or after `from` that is not in `cancelledDates`. */
+export function nextHeldOccurrence(
+  date: string,
+  repeat: Repeat,
+  from: string,
+  cancelledDates: ReadonlySet<string>,
+): string | null {
+  let candidate = nextOccurrence(date, repeat, from);
+  if (!candidate) return null;
+  if (repeat === 0) return cancelledDates.has(candidate) ? null : candidate;
+
+  if (repeat === 3) {
+    const [year, month] = date.split("-").map(Number);
+    const [candYear, candMonth] = candidate.split("-").map(Number);
+    let offset = (candYear - year) * 12 + candMonth - month;
+    while (cancelledDates.has(candidate)) {
+      offset += 1;
+      candidate = addMonths(date, offset);
+    }
+    return candidate;
+  }
+
+  const period = repeat * 7;
+  while (cancelledDates.has(candidate)) {
+    candidate = addDays(candidate, period);
+  }
+  return candidate;
+}
+
 export function weekday(iso: string): number {
   return parseIsoDate(iso).getUTCDay();
 }

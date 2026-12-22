@@ -67,6 +67,8 @@ export const ui = {
       hu: "Ebben a kategóriában most nincs esemény. Nézzen szét a többi között!",
       sk: "V tejto kategórii momentálne nie je žiadne podujatie. Pozrite si ostatné!",
     },
+    cancelled: { hu: "ELMARAD", sk: "ZRUŠENÉ" },
+    nextHeld: { hu: "Következő alkalom:", sk: "Najbližší termín:" },
   },
   booking: {
     servicesTitle: { hu: "Ügytípusok", sk: "Typy agendy" },

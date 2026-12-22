@@ -30,10 +30,15 @@ Minden adat **minta**, az üzleti oldal kérésére (2026-12-22), sárga helykit
 ## Demók
 - Időpontfoglalás (#5 issue): minden foglalás gomb új lapon a település külső foglalójára mutat (`site.bookingUrl`, jelenleg `https://booking.netvibe.hu/pilisszentkereszt`), a gombok mellett bemutató figyelmeztetéssel. Ha nincs beállítva cím, a gombok helyett a hivatal telefonszáma látszik.
 - Hírlevél-feliratkozás: nem küld és nem tárol adatot.
-- Esemény-beküldés és hivatali felület (`/admin/`, #2 issue): működik, de minden adat csak az adott böngészőben
+- Esemény-beküldés és hivatali felület (`/admin/`, #2 és #6 issue): működik, de minden adat csak az adott böngészőben
   marad (`localStorage`). Másik gépen vagy telefonon beküldött esemény nem látszik. E-mail és SMS nem megy ki.
+- Esemény egy alkalmának lemondása (#6 issue): az admin „Események” fülén egy ismétlődő (heti, kétheti, havi) vagy
+  egyszeri esemény egy-egy alkalma lemondható (opcionális indokkal) és visszavonható. A főoldalon az elmaradt alkalom
+  áthúzva, „ELMARAD” jelzéssel és a következő megtartott alkalommal jelenik meg, valamint a hírlevél előnézetében is
+  elmaradtként szerepel. Minta ismétlődő esemény: Fociedzés (minden csütörtök 17:00, Sportpálya, 2027. jan. 14-től).
 - A bemutató menete: beküldés a főoldalon → elfogadás, javítás vagy elutasítás a hivatali felületen → az esemény
-  megjelenik a naptárban. Bemutató előtt érdemes megnyomni a „Bemutató visszaállítása” gombot.
+  megjelenik a naptárban → az „Események” fülön egy alkalom lemondható. Bemutató előtt érdemes megnyomni a „Bemutató
+  visszaállítása” gombot.
 
 ## Élesítéshez elkérendő valódi adatok
 - A hivatal címe, telefonszáma, e-mail-címe, ügyfélfogadási rendje

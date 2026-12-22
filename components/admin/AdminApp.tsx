@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { RotateCcw } from "lucide-react";
 import { ApprovalPanel } from "@/components/admin/ApprovalPanel";
+import { EventsPanel } from "@/components/admin/EventsPanel";
 import { MessageBar, type Message } from "@/components/admin/MessageBar";
 import { NewsletterPanel } from "@/components/admin/NewsletterPanel";
 import { UrgentPanel } from "@/components/admin/UrgentPanel";
@@ -14,6 +15,7 @@ import type { EventCategory, LocalizedText, SiteEvent } from "@/lib/types";
 
 const TABS = [
   { id: "approval", icon: "check", label: admin.approval.tab },
+  { id: "events", icon: "calendar", label: admin.events.tab },
   { id: "urgent", icon: "megaphone", label: admin.urgent.tab },
   { id: "newsletter", icon: "mail", label: admin.newsletter.tab },
 ] as const satisfies { id: string; icon: IconName; label: string }[];
@@ -77,7 +79,7 @@ export function AdminApp({
         role="tablist"
         aria-label={admin.tabsLabel}
         onKeyDown={onTabKeyDown}
-        className="mb-5 grid grid-cols-3 gap-1 rounded-card border border-line bg-surface p-1 shadow-sm"
+        className="mb-5 grid grid-cols-2 gap-1 rounded-card border border-line bg-surface p-1 shadow-sm sm:grid-cols-4"
       >
         {TABS.map(({ id, icon, label }) => (
           <button
@@ -107,6 +109,9 @@ export function AdminApp({
       <div key={resetCount}>
         <div role="tabpanel" id="panel-approval" aria-labelledby="tab-approval" hidden={tab !== "approval"}>
           <ApprovalPanel pending={pending} places={places} categories={categories} onMessage={setMessage} />
+        </div>
+        <div role="tabpanel" id="panel-events" aria-labelledby="tab-events" hidden={tab !== "events"}>
+          <EventsPanel events={events} state={state} categories={categories} onMessage={setMessage} />
         </div>
         <div role="tabpanel" id="panel-urgent" aria-labelledby="tab-urgent" hidden={tab !== "urgent"}>
           <UrgentPanel published={state.urgent} onMessage={setMessage} />

@@ -47,9 +47,10 @@ A komponensekhez nem kell nyúlni, ezeket kell átírni:
 
 ## Hivatali felület (bemutató)
 
-Az `/admin/` oldalon a hivatal elbírálja a beküldött eseményeket, sürgős közleményt tesz ki, és megnézi a heti
-hírlevél előnézetét. Nincs jelszó és nincs adatbázis: minden a böngésző tárhelyén (`localStorage`) marad, ezért csak
-abban a böngészőben látszik, ahol készült. A kezelése a `lib/demoStore.ts` fájlban van.
+Az `/admin/` oldalon a hivatal elbírálja a beküldött eseményeket, lemondhatja a közzétett események egy-egy alkalmát,
+sürgős közleményt tesz ki, és megnézi a heti hírlevél előnézetét. Nincs jelszó és nincs adatbázis: minden a böngésző
+tárhelyén (`localStorage`) marad, ezért csak abban a böngészőben látszik, ahol készült. A kezelése a `lib/demoStore.ts`
+fájlban van.
 
 ## Élesítés előtt
 
