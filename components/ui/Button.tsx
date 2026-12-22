@@ -17,17 +17,19 @@ export function ButtonLink({
   href,
   variant = "primary",
   external = false,
+  fullWidth = false,
   children,
 }: {
   href: string;
   variant?: Variant;
   external?: boolean;
+  fullWidth?: boolean;
   children: ReactNode;
 }) {
   return (
     <a
       href={href}
-      className={`${base} ${variants[variant]}`}
+      className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""}`}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}

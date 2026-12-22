@@ -18,6 +18,8 @@ export type LinkItem = {
   label: LocalizedText;
   /** `#anchor` links disappear when their section is switched off. No href = plain text. */
   href?: string;
+  /** Points to `site.bookingUrl` in a new tab; replaced by the office phone when no URL is set. */
+  booking?: boolean;
   icon?: IconName;
 };
 
@@ -44,7 +46,7 @@ export type HeroContent = {
 export type QuickLinksContent = {
   id: string;
   title: LocalizedText;
-  items: (LinkItem & { href: string; description: LocalizedText; icon: IconName; highlighted?: boolean })[];
+  items: (LinkItem & { description: LocalizedText; icon: IconName; highlighted?: boolean })[];
 };
 
 export type NoticeContent = { id: string; label: LocalizedText; text: LocalizedText };
@@ -130,11 +132,6 @@ export type PartnersContent = SectionHeading & { items: (LinkItem & { icon: Icon
 export type BookingContent = SectionHeading & {
   steps: { title: LocalizedText; text: LocalizedText }[];
   services: { id: string; label: LocalizedText; /** e.g. "30 perc" */ note?: LocalizedText }[];
-  /** Weekday (0 = Sunday ... 6 = Saturday) -> starting times as HH:MM. Missing days are closed. */
-  slotsByWeekday: { [weekday: number]: string[] };
-  /** YYYY-MM-DD: public holidays and other days without reception. */
-  closedDates?: string[];
-  daysShown: number;
 };
 
 export type ServicesContent = SectionHeading & {
@@ -246,6 +243,8 @@ export type SectionKey = keyof SectionContents;
 export type SiteConfig = {
   /** Public address without trailing slash, needed for language alternates once live. */
   url?: string;
+  /** External booking page for the municipality. Leave out to show the office phone instead of booking buttons. */
+  bookingUrl?: string;
   /** Set to true only after the client approved the page. Until then: noindex. */
   approvedByClient: boolean;
   sampleBanner: { enabled: boolean; text: LocalizedText };

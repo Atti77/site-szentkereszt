@@ -11,6 +11,7 @@ import type { SiteConfig } from "@/lib/types";
  */
 export const site: SiteConfig = {
   // url: "https://www.example.hu",
+  bookingUrl: "https://booking.netvibe.hu/pilisszentkereszt",
   approvedByClient: false, // false = search engines are asked not to list the site
   sampleBanner: {
     enabled: true,
@@ -100,7 +101,7 @@ export const site: SiteConfig = {
       },
       image: { src: "/images/hero.webp", alt: "", illustration: true },
       actions: [
-        { label: { hu: "Időpontot foglalok", sk: "Rezervovať termín" }, href: "#ugyintezes", icon: "calendar" },
+        { label: { hu: "Időpontot foglalok", sk: "Rezervovať termín" }, booking: true, icon: "calendar" },
         { label: { hu: "Feliratkozom a hírlevélre", sk: "Odoberať novinky" }, href: "#hirlevel", icon: "bell" },
       ],
     },
@@ -112,7 +113,7 @@ export const site: SiteConfig = {
         {
           label: { hu: "Időpontfoglalás", sk: "Rezervácia termínu" },
           description: { hu: "Hivatal, fogadóóra", sk: "Úrad, stránkové hodiny" },
-          href: "#ugyintezes",
+          booking: true,
           icon: "calendar",
           highlighted: true,
         },
@@ -389,25 +390,6 @@ export const site: SiteConfig = {
           note: { hu: "15 perc", sk: "15 minút" },
         },
       ],
-      // Keep in line with the opening hours of the office section.
-      slotsByWeekday: {
-        1: ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30"],
-        3: ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"],
-        5: ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30"],
-      },
-      // Public holidays on a Monday, Wednesday or Friday.
-      closedDates: [
-        "2026-12-25",
-        "2027-01-01",
-        "2027-03-15",
-        "2027-03-26",
-        "2027-03-29",
-        "2027-05-17",
-        "2027-08-20",
-        "2027-11-01",
-        "2027-12-24",
-      ],
-      daysShown: 14,
     },
 
     news: {
@@ -484,7 +466,7 @@ export const site: SiteConfig = {
       eyebrow: { hu: "Hivatal", sk: "Úrad" },
       title: { hu: "Elérhetőség és ügyfélfogadás", sk: "Kontakt a stránkové hodiny" },
       name: { hu: "Polgármesteri Hivatal", sk: "Obecný úrad" },
-      action: { label: { hu: "Időpontfoglalás", sk: "Rezervácia termínu" }, href: "#ugyintezes", icon: "calendar" },
+      action: { label: { hu: "Időpontfoglalás", sk: "Rezervácia termínu" }, booking: true, icon: "calendar" },
       // The sample address does not exist, so the route leads to the village itself.
       destination: { label: { hu: "Útvonal a faluba", sk: "Trasa do obce" }, query: "Pilisszentkereszt" },
       hours: {
