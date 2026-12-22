@@ -2,16 +2,16 @@
 
 import { useSyncExternalStore } from "react";
 import { sampleSubmissions } from "@/content/demo";
-import type { Participation, SiteEvent, Submission, UrgentNotice } from "@/lib/types";
+import type { Cancellation, Participation, SiteEvent, Submission, UrgentNotice } from "@/lib/types";
 
 /**
  * The "database" of the demo: localStorage of the visitor's browser. Nothing leaves the device,
  * so a submitted event is only visible in the browser it was submitted in.
  */
-export type DemoState = { submissions: Submission[]; urgent: UrgentNotice | null };
+export type DemoState = { submissions: Submission[]; urgent: UrgentNotice | null; cancellations: Cancellation[] };
 
 const KEY = "szentkereszt-demo-v1";
-const initialState: DemoState = { submissions: sampleSubmissions, urgent: null };
+const initialState: DemoState = { submissions: sampleSubmissions, urgent: null, cancellations: [] };
 const listeners = new Set<() => void>();
 
 let cachedRaw: string | null = null;
@@ -47,6 +47,16 @@ function isUrgentNotice(value: unknown): value is UrgentNotice {
   );
 }
 
+function isCancellation(value: unknown): value is Cancellation {
+  return (
+    isObject(value) &&
+    typeof value.eventId === "string" &&
+    value.eventId.length > 0 &&
+    isDate(value.date) &&
+    (value.reason === undefined || typeof value.reason === "string")
+  );
+}
+
 function parse(raw: string | null): DemoState {
   if (!raw) return initialState;
   try {
@@ -55,6 +65,7 @@ function parse(raw: string | null): DemoState {
     return {
       submissions: data.submissions.filter(isSubmission),
       urgent: isUrgentNotice(data.urgent) ? data.urgent : null,
+      cancellations: Array.isArray(data.cancellations) ? data.cancellations.filter(isCancellation) : [],
     };
   } catch {
     return initialState;
@@ -137,6 +148,22 @@ export function removeSubmission(id: string): boolean {
 
 export function setUrgentNotice(urgent: UrgentNotice | null): boolean {
   return write((state) => ({ ...state, urgent }));
+}
+
+export function cancelOccurrence(eventId: string, date: string, reason?: string): boolean {
+  const trimmed = reason?.trim();
+  const next: Cancellation = trimmed ? { eventId, date, reason: trimmed } : { eventId, date };
+  return write((state) => {
+    const rest = state.cancellations.filter((item) => !(item.eventId === eventId && item.date === date));
+    return { ...state, cancellations: [...rest, next] };
+  });
+}
+
+export function restoreOccurrence(eventId: string, date: string): boolean {
+  return write((state) => ({
+    ...state,
+    cancellations: state.cancellations.filter((item) => !(item.eventId === eventId && item.date === date)),
+  }));
 }
 
 export function resetDemo(): boolean {

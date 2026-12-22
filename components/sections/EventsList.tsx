@@ -2,18 +2,73 @@
 
 import { useState } from "react";
 import { Bell } from "lucide-react";
-import { EventCard, type DateLabels } from "@/components/ui/EventCard";
+import { EventCard, type CancelledInfo, type DateLabels } from "@/components/ui/EventCard";
 import { EventExtras } from "@/components/ui/EventExtras";
 import { EmptyMessage } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { ui } from "@/content/ui";
-import { eventDateLabels, nextOccurrence } from "@/lib/dates";
+import { addDays, eventDateLabels, formatDate, nextHeldOccurrence } from "@/lib/dates";
 import { approvedEvents, useDemoState } from "@/lib/demoStore";
+import { eventCancellations, eventId } from "@/lib/events";
 import { t } from "@/lib/i18n";
-import type { EventCategory, LinkItem, LocalizedText, SiteEvent } from "@/lib/types";
+import type { Cancellation, EventCategory, LinkItem, LocalizedText, SiteEvent } from "@/lib/types";
 import { useToday } from "@/lib/useToday";
 
 const ALL = "all";
+
+type DisplayEvent = SiteEvent & {
+  key: string;
+  dateLabels: DateLabels;
+  cancelled?: CancelledInfo;
+};
+
+function expandEvent(
+  event: SiteEvent & { dateLabels?: DateLabels },
+  cancellations: readonly Cancellation[],
+  today: string | null,
+  locale: string,
+): DisplayEvent[] {
+  const id = eventId(event);
+  const repeat = event.participation?.repeat ?? 0;
+  const matched = eventCancellations(cancellations, event);
+  const cancelledDates = new Set(matched.map((item) => item.date));
+  const activeCancelled = matched.filter((item) => !today || item.date >= today);
+
+  const items: DisplayEvent[] = activeCancelled.map((item) => {
+    const nextAfter =
+      repeat > 0 ? nextHeldOccurrence(event.date, repeat, addDays(item.date, 1), cancelledDates) : null;
+    const nextDateLabel = nextAfter
+      ? formatDate(nextAfter, locale, { year: "numeric", month: "long", day: "numeric" })
+      : undefined;
+    return {
+      ...event,
+      key: `${id}-${item.date}`,
+      date: item.date,
+      dateLabels: eventDateLabels(item.date, locale),
+      cancelled: { reason: item.reason, nextDateLabel },
+    };
+  });
+
+  const from = today ?? event.date;
+  const heldDate = nextHeldOccurrence(event.date, repeat, from, cancelledDates);
+  if (heldDate) {
+    items.push({
+      ...event,
+      key: `${id}-${heldDate}`,
+      date: heldDate,
+      dateLabels: heldDate === event.date && event.dateLabels ? event.dateLabels : eventDateLabels(heldDate, locale),
+    });
+  } else if (event.sample && repeat === 0 && !cancelledDates.has(event.date)) {
+    // Non-cancelled sample events stay visible after their date so the demo never looks empty.
+    items.push({
+      ...event,
+      key: `${id}-${event.date}`,
+      dateLabels: event.dateLabels ?? eventDateLabels(event.date, locale),
+    });
+  }
+
+  return items;
+}
 
 export function EventsList({
   events,
@@ -30,16 +85,13 @@ export function EventsList({
 }) {
   const [filter, setFilter] = useState<string>(ALL);
   const today = useToday();
-
   const demo = useDemoState();
+  const cancellations = demo?.cancellations ?? [];
 
-  const accepted = approvedEvents(demo).map((event) => {
-    const date = nextOccurrence(event.date, event.participation.repeat, today ?? event.date) ?? event.date;
-    return { ...event, date, dateLabels: eventDateLabels(date, locale) };
-  });
-  const upcoming = [...events, ...accepted]
-    .filter((event) => event.sample || !today || event.date >= today)
+  const upcoming = [...events, ...approvedEvents(demo)]
+    .flatMap((event) => expandEvent(event, cancellations, today, locale))
     .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
   if (upcoming.length === 0) {
     return (
       <EmptyMessage>
@@ -74,7 +126,7 @@ export function EventsList({
         ) : (
           <ul className={`grid gap-4 sm:grid-cols-2 ${upcoming.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {visible.map((event) => (
-              <li key={event.id ?? `${event.date}-${event.time}-${t(event.title, locale)}`}>
+              <li key={event.key}>
                 <EventCard
                   title={event.title}
                   category={categories.find(({ id }) => id === event.category) ?? categories[0]}
@@ -85,10 +137,11 @@ export function EventsList({
                   description={event.description}
                   image={event.image}
                   sample={event.sample}
+                  cancelled={event.cancelled}
                   locale={locale}
                 >
-                  {event.participation && <EventExtras {...event.participation} locale={locale} />}
-                  {notifyLink?.href && (
+                  {!event.cancelled && event.participation && <EventExtras {...event.participation} locale={locale} />}
+                  {!event.cancelled && notifyLink?.href && (
                     <a
                       href={notifyLink.href}
                       className="inline-flex min-h-6 items-center gap-1.5 font-semibold text-accent-strong hover:underline"

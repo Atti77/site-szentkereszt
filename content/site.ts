@@ -164,6 +164,7 @@ export const site: SiteConfig = {
       },
       items: [
         {
+          id: "sample-senior-gym",
           title: { hu: "Szenior torna", sk: "Cvičenie pre seniorov" },
           category: "sport",
           date: "2027-01-12",
@@ -172,6 +173,17 @@ export const site: SiteConfig = {
           sample: true,
         },
         {
+          id: "sample-football",
+          title: { hu: "Fociedzés", sk: "Futbalový tréning" },
+          category: "sport",
+          date: "2027-01-14",
+          time: "17:00",
+          place: { hu: "Sportpálya", sk: "Ihrisko" },
+          sample: true,
+          participation: { paid: false, registration: false, repeat: 1 },
+        },
+        {
+          id: "sample-slovak-club",
           title: { hu: "Szlovák nyelvklub", sk: "Klub slovenského jazyka" },
           category: "heritage",
           date: "2027-01-21",
@@ -180,6 +192,7 @@ export const site: SiteConfig = {
           sample: true,
         },
         {
+          id: "sample-winter-hike",
           title: { hu: "Téli túra Dobogókőre", sk: "Zimná túra na Dobogókő" },
           category: "sport",
           date: "2027-01-30",
@@ -193,6 +206,7 @@ export const site: SiteConfig = {
           sample: true,
         },
         {
+          id: "sample-carnival",
           title: { hu: "Farsangi bál", sk: "Fašiangový ples" },
           category: "community",
           date: "2027-02-06",

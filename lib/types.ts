@@ -102,6 +102,15 @@ export type Submission = Participation & {
 
 export type UrgentNotice = { title: string; text: string; /** Milliseconds since 1970. */ publishedAt: number };
 
+/** A single cancelled occurrence of a recurring or one-time event. */
+export type Cancellation = {
+  eventId: string;
+  /** YYYY-MM-DD of the cancelled occurrence. */
+  date: string;
+  /** Optional reason entered by the office. */
+  reason?: string;
+};
+
 export type EventsContent = SectionHeading & {
   notifyLink?: LinkItem;
   emptyMessage: LocalizedText;
