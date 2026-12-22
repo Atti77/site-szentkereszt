@@ -28,8 +28,11 @@ Kikapcsolva: élő adatok (nincs valódi adatforrás), vélemények, galéria, t
 Minden adat **minta**, az üzleti oldal kérésére (2026-12-22), sárga helykitöltők nélkül. Ezt a felső sáv jelzi.
 
 ## Demók
-Időpontfoglalás, esemény-beküldés, hírlevél: egyik sem küld és nem tárol adatot.
-Az esemény-beküldés működése és a hivatali admin a #2 issue része.
+- Időpontfoglalás, hírlevél-feliratkozás: nem küld és nem tárol adatot.
+- Esemény-beküldés és hivatali felület (`/admin/`, #2 issue): működik, de minden adat csak az adott böngészőben
+  marad (`localStorage`). Másik gépen vagy telefonon beküldött esemény nem látszik. E-mail és SMS nem megy ki.
+- A bemutató menete: beküldés a főoldalon → elfogadás, javítás vagy elutasítás a hivatali felületen → az esemény
+  megjelenik a naptárban. Bemutató előtt érdemes megnyomni a „Bemutató visszaállítása” gombot.
 
 ## Élesítéshez elkérendő valódi adatok
 - A hivatal címe, telefonszáma, e-mail-címe, ügyfélfogadási rendje
