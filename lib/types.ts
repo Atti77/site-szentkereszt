@@ -245,6 +245,8 @@ export type SiteConfig = {
   url?: string;
   /** External booking page for the municipality. Leave out to show the office phone instead of booking buttons. */
   bookingUrl?: string;
+  /** Shows the demo warning next to booking buttons. Set to false once live booking is active. */
+  bookingDemoWarning?: boolean;
   /** Set to true only after the client approved the page. Until then: noindex. */
   approvedByClient: boolean;
   sampleBanner: { enabled: boolean; text: LocalizedText };

@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { BookingDemoWarning } from "@/components/ui/BookingAction";
 import { Icon } from "@/components/ui/Icon";
 import { cardClass, Container, hoverCardClass } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
@@ -53,12 +54,13 @@ export function QuickLinks({
                         <Text text={item.label} locale={locale} />
                         <span className="sr-only">
                           {" "}
-                          <Text text={ui.directionsHint} locale={locale} />
+                          <Text text={ui.newTabHint} locale={locale} />
                         </span>
                       </span>
                       <span className="text-sm text-text-muted">
                         <Text text={item.description} locale={locale} />
                       </span>
+                      <BookingDemoWarning locale={locale} tone="inline" />
                     </a>
                   </li>
                 );

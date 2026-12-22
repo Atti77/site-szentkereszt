@@ -20,7 +20,7 @@ export const ui = {
   phone: { hu: "Telefon", sk: "Telefón" },
   email: { hu: "E-mail", sk: "E-mail" },
   directions: { hu: "Útvonaltervezés", sk: "Naplánovať trasu" },
-  directionsHint: { hu: "(új lapon nyílik)", sk: "(otvorí sa na novej karte)" },
+  newTabHint: { hu: "(új lapon nyílik)", sk: "(otvorí sa na novej karte)" },
   missingDestination: "[HELYKITÖLTŐ: pontos cím vagy GPS-koordináta az útvonaltervezéshez]",
   builtBy: { hu: "Tervezte és fejleszti:", sk: "Návrh a vývoj:" },
   notFound: {
@@ -79,7 +79,7 @@ export const ui = {
       hu: "Időpontegyeztetés a hivatal telefonszámán:",
       sk: "Dohodnutie termínu na telefónnom čísle úradu:",
     },
-    phoneShort: { hu: "Hivatal telefonszáma", sk: "Telefón úradu" },
+    phoneShort: { hu: "Hivatal, időpontegyeztetés", sk: "Úrad, rezervácia telefonicky" },
   },
   submitEvent: {
     stepWhat: { hu: "1. Mi az esemény?", sk: "1. Čo je to za podujatie?" },

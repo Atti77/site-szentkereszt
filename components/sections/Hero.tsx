@@ -1,11 +1,10 @@
-import { ExternalLink, Info } from "lucide-react";
+import { BookingButton, BookingDemoWarning } from "@/components/ui/BookingAction";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
 import { Container } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { site } from "@/content/site";
-import { ui } from "@/content/ui";
 import { DEFAULT_LOCALE, resolveText } from "@/lib/i18n";
 import { availableLinks, getBookingUrl } from "@/lib/site";
 import type { HeroContent } from "@/lib/types";
@@ -22,7 +21,6 @@ export function Hero({
 }) {
   const greeting = content.greeting && resolveText(content.greeting, locale);
   const bookingUrl = getBookingUrl();
-  const { phone } = site.contact;
   const actions = availableLinks(content.actions);
   const hasBookingButton = Boolean(bookingUrl) && actions.some((action) => action.booking);
 
@@ -70,32 +68,15 @@ export function Hero({
           {actions.map((action, index) => {
             const variant = index === 0 ? "primary" : "ghost";
             if (action.booking) {
-              if (bookingUrl) {
-                return (
-                  <ButtonLink key={`booking-${index}`} href={bookingUrl} external variant={variant}>
-                    {action.icon && <Icon name={action.icon} />}
-                    <Text text={action.label} locale={locale} />
-                    <ExternalLink aria-hidden="true" className="size-4" />
-                    <span className="sr-only">
-                      {" "}
-                      <Text text={ui.directionsHint} locale={locale} />
-                    </span>
-                  </ButtonLink>
-                );
-              }
-              return phone.number ? (
-                <ButtonLink key={`booking-phone-${index}`} href={`tel:${phone.number}`} variant={variant}>
-                  <Icon name="phone" />
-                  <Text text={phone.display} locale={locale} />
-                </ButtonLink>
-              ) : (
-                <span
-                  key={`booking-phone-${index}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-surface/40 bg-surface/10 px-5 py-2.5 text-[15px] font-semibold text-surface"
-                >
-                  <Icon name="phone" />
-                  <Text text={phone.display} locale={locale} />
-                </span>
+              return (
+                <BookingButton
+                  key={`booking-${index}`}
+                  label={action.label}
+                  icon={action.icon}
+                  variant={variant}
+                  onDark
+                  locale={locale}
+                />
               );
             }
             return (
@@ -108,14 +89,7 @@ export function Hero({
             );
           })}
         </div>
-        {hasBookingButton && (
-          <p className="mt-4 flex max-w-xl items-start gap-2 text-sm text-surface/90">
-            <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent-on-dark" />
-            <span>
-              <Text text={ui.booking.demoWarning} locale={locale} />
-            </span>
-          </p>
-        )}
+        {hasBookingButton && <BookingDemoWarning locale={locale} tone="dark" />}
       </Container>
     </section>
   );

@@ -12,6 +12,7 @@ import type { SiteConfig } from "@/lib/types";
 export const site: SiteConfig = {
   // url: "https://www.example.hu",
   bookingUrl: "https://booking.netvibe.hu/pilisszentkereszt",
+  bookingDemoWarning: true, // set to false when the live booking page is active for the office
   approvedByClient: false, // false = search engines are asked not to list the site
   sampleBanner: {
     enabled: true,

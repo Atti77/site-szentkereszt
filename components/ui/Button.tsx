@@ -11,7 +11,7 @@ const variants = {
   danger: "bg-danger text-surface shadow-sm hover:brightness-90",
 };
 
-type Variant = keyof typeof variants;
+export type ButtonVariant = keyof typeof variants;
 
 export function ButtonLink({
   href,
@@ -21,7 +21,7 @@ export function ButtonLink({
   children,
 }: {
   href: string;
-  variant?: Variant;
+  variant?: ButtonVariant;
   external?: boolean;
   fullWidth?: boolean;
   children: ReactNode;
@@ -47,7 +47,7 @@ export function Button({
   children,
 }: {
   type?: "button" | "submit";
-  variant?: Variant;
+  variant?: ButtonVariant;
   fullWidth?: boolean;
   disabled?: boolean;
   id?: string;
