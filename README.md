@@ -43,6 +43,7 @@ A komponensekhez nem kell nyúlni, ezeket kell átírni:
 - **Betűtípus:** a fájlokban csak a latin alapbetűk, U+00A0–U+017F és a gyakori írásjelek vannak. Más nyelvhez
   vagy betűhöz a Google Fonts eredetijéből új szűkített WOFF2 kell (pl. `subset-font` csomag, 400–700 vastagság).
 - **Telefonszám:** a látható szöveget (`display`) és a hívott számot (`number`) is át kell írni.
+- **Időpontfoglalás:** a külső foglaló címe egy helyen, a `bookingUrl` mezőben állítható be. Ha nincs megadva, a foglalás gombok helyett a hivatal telefonszáma látszik.
 
 ## Hivatali felület (bemutató)
 
@@ -55,7 +56,7 @@ abban a böngészőben látszik, ahol készült. A kezelése a `lib/demoStore.ts
 1. Minden mintaadat (elérhetőség, nyitvatartás, események, hírek, képek) valódira cserélve.
 2. `sampleBanner.enabled: false`.
 3. Az ügyfél jóváhagyta: `approvedByClient: true` (addig `noindex`, a Google nem listázza) és `url` kitöltve.
-4. A demó űrlapok (időpontfoglalás, esemény-beküldés, hírlevél) kikapcsolva vagy valódi szolgáltatásra cserélve.
+4. A demó űrlapok (esemény-beküldés, hírlevél) és a foglaló bemutató figyelmeztetése kikapcsolva vagy valódi szolgáltatásra cserélve, a `bookingUrl` éles foglaló oldalra állítva.
 5. A hivatali felület (`app/admin/`) és a láblécben a linkje (`adminLink`) törölve, vagy valódi belépéssel és
    adatbázissal kiváltva.
 
