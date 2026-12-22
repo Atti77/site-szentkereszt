@@ -59,7 +59,7 @@ export const site: SiteConfig = {
     },
     description: {
       hu: "Ügyintézés, események és Dobogókő egy helyen. Bemutató oldal mintaadatokkal, nem a település hivatalos oldala.",
-      sk: "Vybavovanie, podujatia a Dobogókő na jednom mieste. Ukážka s vymyslenými údajmi, nie oficiálna stránka obce.",
+      sk: "Vybavovanie, podujatia a Dobogókő na jednom mieste. Ukážková stránka s ilustračnými údajmi, nie oficiálna stránka obce.",
     },
   },
   brand: {
@@ -96,7 +96,7 @@ export const site: SiteConfig = {
       title: { hu: "Üdvözöljük Pilisszentkereszten", sk: "Vitajte v Mlynkoch" },
       lead: {
         hu: "A Pilis szívében, Dobogókő lábánál. Ügyintézés időpontfoglalással, közösségi események és friss hírek – egy helyen.",
-        sk: "V srdci Pilíša, pod Dobogókőm. Vybavovanie na termín, komunitné podujatia a čerstvé správy – na jednom mieste.",
+        sk: "V srdci Pilíša, pod vrchom Dobogókő. Vybavovanie na termín, komunitné podujatia a čerstvé správy – na jednom mieste.",
       },
       image: { src: "/images/hero.webp", alt: "", illustration: true },
       actions: [
@@ -124,7 +124,7 @@ export const site: SiteConfig = {
         },
         {
           label: { hu: "Hivatal", sk: "Úrad" },
-          description: { hu: "Nyitvatartás, elérhetőség", sk: "Úradné hodiny, kontakt" },
+          description: { hu: "Nyitvatartás, elérhetőség", sk: "Stránkové hodiny, kontakt" },
           href: "#hivatal",
           icon: "landmark",
         },
@@ -158,7 +158,7 @@ export const site: SiteConfig = {
       notifyLink: { label: { hu: "Értesítést kérek", sk: "Chcem upozornenie" }, href: "#hirlevel" },
       emptyMessage: {
         hu: "Most nincs meghirdetett esemény. Nézzen vissza később, vagy küldje be a sajátját!",
-        sk: "Momentálne nie je vyhlásené žiadne podujatie. Vráťte sa neskôr alebo pridajte vlastné!",
+        sk: "Momentálne nie je naplánované žiadne podujatie. Vráťte sa neskôr alebo pridajte vlastné!",
       },
       items: [
         {
@@ -436,10 +436,10 @@ export const site: SiteConfig = {
         },
         {
           category: { hu: "Közlemény", sk: "Oznam" },
-          title: { hu: "Februárban lesz a lomtalanítás", sk: "Zber veľkého odpadu bude vo februári" },
+          title: { hu: "Februárban lesz a lomtalanítás", sk: "Zber objemného odpadu bude vo februári" },
           summary: {
             hu: "A lomokat február 10-én, szerdán reggel 6 óráig kérjük a ház elé kitenni.",
-            sk: "Veľký odpad, prosím, vyložte pred dom v stredu 10. februára do 6.00 h.",
+            sk: "Objemný odpad, prosím, vyložte pred dom v stredu 10. februára do 6.00 h.",
           },
           sample: true,
         },
@@ -518,7 +518,7 @@ export const site: SiteConfig = {
       id: "lablec",
       about: {
         hu: "Bemutató a település weboldalának megújításához. Nem hivatalos oldal.",
-        sk: "Ukážka obnovy webovej stránky obce. Nie je to oficiálna stránka.",
+        sk: "Návrh novej webovej stránky obce. Nie je to oficiálna stránka.",
       },
       columns: [
         {
