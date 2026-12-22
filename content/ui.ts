@@ -20,7 +20,7 @@ export const ui = {
   phone: { hu: "Telefon", sk: "Telefón" },
   email: { hu: "E-mail", sk: "E-mail" },
   directions: { hu: "Útvonaltervezés", sk: "Naplánovať trasu" },
-  directionsHint: { hu: "(új lapon nyílik)", sk: "(otvorí sa na novej karte)" },
+  newTabHint: { hu: "(új lapon nyílik)", sk: "(otvorí sa na novej karte)" },
   missingDestination: "[HELYKITÖLTŐ: pontos cím vagy GPS-koordináta az útvonaltervezéshez]",
   builtBy: { hu: "Tervezte és fejleszti:", sk: "Návrh a vývoj:" },
   notFound: {
@@ -69,14 +69,17 @@ export const ui = {
     },
   },
   booking: {
-    service: { hu: "Mit szeretne intézni?", sk: "Čo potrebujete vybaviť?" },
-    day: { hu: "Válasszon napot", sk: "Vyberte deň" },
-    slot: { hu: "Válasszon időpontot (minta)", sk: "Vyberte čas (ukážka)" },
-    submit: { hu: "Foglalás kipróbálása", sk: "Vyskúšať rezerváciu" },
-    missingDay: { hu: "Kérjük, válasszon napot.", sk: "Vyberte, prosím, deň." },
-    missingSlot: { hu: "Kérjük, válasszon időpontot.", sk: "Vyberte, prosím, čas." },
-    resultTitle: { hu: "Így nézne ki a kész foglalás", sk: "Takto by vyzerala hotová rezervácia" },
-    again: { hu: "Új próba", sk: "Skúsiť znova" },
+    servicesTitle: { hu: "Ügytípusok", sk: "Typy agendy" },
+    action: { hu: "Időpontot foglalok", sk: "Rezervovať termín" },
+    demoWarning: {
+      hu: "Bemutató: kérjük, ne adjon meg valós személyes adatot. A foglalás nem érvényes a hivatalban.",
+      sk: "Ukážka: prosím, nezadávajte skutočné osobné údaje. Rezervácia nie je platná na úrade.",
+    },
+    phoneFallback: {
+      hu: "Időpontegyeztetés a hivatal telefonszámán:",
+      sk: "Dohodnutie termínu na telefónnom čísle úradu:",
+    },
+    phoneShort: { hu: "Hivatal, időpontegyeztetés", sk: "Úrad, rezervácia telefonicky" },
   },
   submitEvent: {
     stepWhat: { hu: "1. Mi az esemény?", sk: "1. Čo je to za podujatie?" },

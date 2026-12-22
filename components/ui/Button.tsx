@@ -11,23 +11,25 @@ const variants = {
   danger: "bg-danger text-surface shadow-sm hover:brightness-90",
 };
 
-type Variant = keyof typeof variants;
+export type ButtonVariant = keyof typeof variants;
 
 export function ButtonLink({
   href,
   variant = "primary",
   external = false,
+  fullWidth = false,
   children,
 }: {
   href: string;
-  variant?: Variant;
+  variant?: ButtonVariant;
   external?: boolean;
+  fullWidth?: boolean;
   children: ReactNode;
 }) {
   return (
     <a
       href={href}
-      className={`${base} ${variants[variant]}`}
+      className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""}`}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
@@ -45,7 +47,7 @@ export function Button({
   children,
 }: {
   type?: "button" | "submit";
-  variant?: Variant;
+  variant?: ButtonVariant;
   fullWidth?: boolean;
   disabled?: boolean;
   id?: string;

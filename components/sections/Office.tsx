@@ -1,5 +1,6 @@
 import { Clock, FolderOpen, Landmark, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
+import { BookingButton, BookingDemoWarning } from "@/components/ui/BookingAction";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmailLink, PhoneLink } from "@/components/ui/ContactLinks";
 import { Icon } from "@/components/ui/Icon";
@@ -7,7 +8,7 @@ import { cardClass, Section } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
-import { availableLink, availableLinks } from "@/lib/site";
+import { availableLink, availableLinks, getBookingUrl } from "@/lib/site";
 import type { LocalizedText, OfficeContent } from "@/lib/types";
 
 const iconClass = "size-5 shrink-0 text-accent-strong";
@@ -16,6 +17,9 @@ export function Office({ content, locale }: { content: OfficeContent; locale: st
   const { address, phone, email } = site.contact;
   const { destination, hours, matters } = content;
   const action = availableLink(content.action);
+  const bookingUrl = getBookingUrl();
+  const hasBookingAction = Boolean(action?.booking && bookingUrl);
+
   return (
     <Section heading={content} locale={locale}>
       <div className="grid gap-4 lg:grid-cols-3">
@@ -32,11 +36,21 @@ export function Office({ content, locale }: { content: OfficeContent; locale: st
             </ContactRow>
           </dl>
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {action?.href && (
-              <ButtonLink href={action.href}>
-                {action.icon && <Icon name={action.icon} />}
-                <Text text={action.label} locale={locale} />
-              </ButtonLink>
+            {action?.booking ? (
+              <BookingButton
+                label={action.label}
+                icon={action.icon}
+                fallbackVariant="dark"
+                hidePhoneWhenNoNumber
+                locale={locale}
+              />
+            ) : (
+              action?.href && (
+                <ButtonLink href={action.href}>
+                  {action.icon && <Icon name={action.icon} />}
+                  <Text text={action.label} locale={locale} />
+                </ButtonLink>
+              )
             )}
             {destination && (
               <ButtonLink
@@ -47,11 +61,13 @@ export function Office({ content, locale }: { content: OfficeContent; locale: st
                 <Navigation aria-hidden="true" className="size-5" />
                 <Text text={destination.label} locale={locale} />
                 <span className="sr-only">
-                  <Text text={ui.directionsHint} locale={locale} />
+                  {" "}
+                  <Text text={ui.newTabHint} locale={locale} />
                 </span>
               </ButtonLink>
             )}
           </div>
+          {hasBookingAction && <BookingDemoWarning locale={locale} tone="compact" />}
         </Card>
 
         <Card icon={<Clock aria-hidden="true" className="size-5" />} title={hours.title} locale={locale}>

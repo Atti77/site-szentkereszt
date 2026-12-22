@@ -14,6 +14,18 @@ export function localePath(locale: string): string {
   return locale === DEFAULT_LOCALE ? "/" : `/${locale}/`;
 }
 
+/** Validated external booking URL configured once per municipality, or undefined when missing/invalid. */
+export function getBookingUrl(raw: string | undefined = site.bookingUrl): string | undefined {
+  const value = raw?.trim();
+  if (!value) return undefined;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const enabledAnchors = new Set(enabledSections.map((key) => `#${site.content[key].id}`));
 
 /** Drops links that point to a section that is switched off. */

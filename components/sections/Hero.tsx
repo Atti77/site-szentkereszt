@@ -1,3 +1,4 @@
+import { BookingButton, BookingDemoWarning } from "@/components/ui/BookingAction";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Picture } from "@/components/ui/Picture";
@@ -5,7 +6,7 @@ import { Container } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { site } from "@/content/site";
 import { DEFAULT_LOCALE, resolveText } from "@/lib/i18n";
-import { availableLinks } from "@/lib/site";
+import { availableLinks, getBookingUrl } from "@/lib/site";
 import type { HeroContent } from "@/lib/types";
 
 export function Hero({
@@ -19,6 +20,10 @@ export function Hero({
   overlapped: boolean;
 }) {
   const greeting = content.greeting && resolveText(content.greeting, locale);
+  const bookingUrl = getBookingUrl();
+  const actions = availableLinks(content.actions);
+  const hasBookingButton = Boolean(bookingUrl) && actions.some((action) => action.booking);
+
   return (
     <section
       id={content.id}
@@ -60,16 +65,31 @@ export function Hero({
           <Text text={content.lead} locale={locale} />
         </p>
         <div className="flex flex-wrap gap-3">
-          {availableLinks(content.actions).map(
-            (action, index) =>
+          {actions.map((action, index) => {
+            const variant = index === 0 ? "primary" : "ghost";
+            if (action.booking) {
+              return (
+                <BookingButton
+                  key={`booking-${index}`}
+                  label={action.label}
+                  icon={action.icon}
+                  variant={variant}
+                  onDark
+                  locale={locale}
+                />
+              );
+            }
+            return (
               action.href && (
-                <ButtonLink key={action.href} href={action.href} variant={index === 0 ? "primary" : "ghost"}>
+                <ButtonLink key={action.href} href={action.href} variant={variant}>
                   {action.icon && <Icon name={action.icon} />}
                   <Text text={action.label} locale={locale} />
                 </ButtonLink>
-              ),
-          )}
+              )
+            );
+          })}
         </div>
+        {hasBookingButton && <BookingDemoWarning locale={locale} tone="dark" />}
       </Container>
     </section>
   );

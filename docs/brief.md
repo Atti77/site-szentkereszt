@@ -28,7 +28,8 @@ Kikapcsolva: élő adatok (nincs valódi adatforrás), vélemények, galéria, t
 Minden adat **minta**, az üzleti oldal kérésére (2026-12-22), sárga helykitöltők nélkül. Ezt a felső sáv jelzi.
 
 ## Demók
-- Időpontfoglalás, hírlevél-feliratkozás: nem küld és nem tárol adatot.
+- Időpontfoglalás (#5 issue): minden foglalás gomb új lapon a település külső foglalójára mutat (`site.bookingUrl`, jelenleg `https://booking.netvibe.hu/pilisszentkereszt`), a gombok mellett bemutató figyelmeztetéssel. Ha nincs beállítva cím, a gombok helyett a hivatal telefonszáma látszik.
+- Hírlevél-feliratkozás: nem küld és nem tárol adatot.
 - Esemény-beküldés és hivatali felület (`/admin/`, #2 issue): működik, de minden adat csak az adott böngészőben
   marad (`localStorage`). Másik gépen vagy telefonon beküldött esemény nem látszik. E-mail és SMS nem megy ki.
 - A bemutató menete: beküldés a főoldalon → elfogadás, javítás vagy elutasítás a hivatali felületen → az esemény
