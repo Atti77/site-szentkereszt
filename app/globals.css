@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Values come from content/theme.ts (see lib/themeStyle.ts). Do not put colors here. */
+@theme inline {
+  --color-primary: var(--site-primary);
+  --color-primary-light: var(--site-primary-light);
+  --color-accent: var(--site-accent);
+  --color-accent-strong: var(--site-accent-strong);
+  --color-accent-on-dark: var(--site-accent-on-dark);
+  --color-accent-soft: var(--site-accent-soft);
+  --color-background: var(--site-background);
+  --color-surface: var(--site-surface);
+  --color-surface-muted: var(--site-surface-muted);
+  --color-text: var(--site-text);
+  --color-text-muted: var(--site-text-muted);
+  --color-line: var(--site-line);
+  --color-line-strong: var(--site-line-strong);
+  --color-footer: var(--site-footer);
+  --color-placeholder: var(--site-placeholder);
+  --font-heading: var(--site-font-heading), Georgia, serif;
+  --font-body: var(--site-font-body), system-ui, sans-serif;
+  --radius-card: var(--site-radius);
+  --radius-field: calc(var(--site-radius) * 0.7);
+  --radius-panel: calc(var(--site-radius) * 1.5);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.25rem;
+  }
+
+  body {
+    @apply bg-background text-text font-body leading-relaxed antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-primary leading-tight font-bold;
+  }
+
+  button:not(:disabled),
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--site-accent-strong);
+    outline-offset: 2px;
+  }
+
+  /* The strong accent is too dark to see on dark panels. */
+  .on-dark :focus-visible {
+    outline-color: var(--site-accent-on-dark);
+  }
+
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}

@@ -1,0 +1,132 @@
+import type { LocalizedText } from "@/lib/types";
+
+/**
+ * Shared interface texts (buttons, form labels, messages).
+ * They are the same for every client; client specific texts are in content/site.ts.
+ */
+export const ui = {
+  skipToContent: { hu: "Ugrás a tartalomhoz", sk: "Prejsť na obsah" },
+  mainMenu: { hu: "Fő menü", sk: "Hlavné menu" },
+  openMenu: { hu: "Menü", sk: "Menu" },
+  closeMenu: { hu: "Menü bezárása", sk: "Zavrieť menu" },
+  language: { hu: "Nyelv", sk: "Jazyk" },
+  call: { hu: "Hívás", sk: "Zavolať" },
+  sample: { hu: "Minta", sk: "Ukážka" },
+  readMore: { hu: "Részletek", sk: "Podrobnosti" },
+  download: { hu: "Letöltés", sk: "Stiahnuť" },
+  missingFile: "[HELYKITÖLTŐ: letölthető fájl]",
+  address: { hu: "Cím", sk: "Adresa" },
+  phone: { hu: "Telefon", sk: "Telefón" },
+  email: { hu: "E-mail", sk: "E-mail" },
+  directions: { hu: "Útvonaltervezés", sk: "Naplánovať trasu" },
+  directionsHint: { hu: "(új lapon nyílik)", sk: "(otvorí sa na novej karte)" },
+  missingDestination: "[HELYKITÖLTŐ: pontos cím vagy GPS-koordináta az útvonaltervezéshez]",
+  builtBy: { hu: "Tervezte és fejleszti:", sk: "Návrh a vývoj:" },
+  notFound: {
+    title: "Ez az oldal nem található",
+    text: "Lehet, hogy elköltözött, vagy elírás van a címben.",
+    back: "Vissza a kezdőlapra",
+  },
+  demo: {
+    note: {
+      hu: "Ez egy bemutató űrlap. Nem küld el és nem tárol semmilyen adatot.",
+      sk: "Toto je ukážkový formulár. Neodosiela ani neukladá žiadne údaje.",
+    },
+    nothingSent: {
+      hu: "Ez csak bemutató: nem küldtünk el és nem tároltunk semmit.",
+      sk: "Toto je iba ukážka: nič sme neodoslali ani neuložili.",
+    },
+  },
+  form: {
+    required: { hu: "Kérjük, töltse ki ezt a mezőt.", sk: "Vyplňte, prosím, toto pole." },
+    requiredDate: { hu: "Kérjük, válasszon dátumot.", sk: "Vyberte, prosím, dátum." },
+    requiredConsent: {
+      hu: "A feliratkozáshoz el kell fogadnia a tájékoztatót.",
+      sk: "Na prihlásenie je potrebný váš súhlas.",
+    },
+    invalidEmail: {
+      hu: "Kérjük, érvényes e-mail-címet adjon meg.",
+      sk: "Zadajte, prosím, platnú e-mailovú adresu.",
+    },
+  },
+  datePicker: {
+    choose: { hu: "Válasszon dátumot", sk: "Vyberte dátum" },
+    dialog: { hu: "Dátum kiválasztása", sk: "Výber dátumu" },
+    previousMonth: { hu: "Előző hónap", sk: "Predchádzajúci mesiac" },
+    nextMonth: { hu: "Következő hónap", sk: "Nasledujúci mesiac" },
+  },
+  events: {
+    all: { hu: "Mind", sk: "Všetky" },
+    filterLabel: { hu: "Szűrés kategória szerint", sk: "Filtrovať podľa kategórie" },
+    emptyCategory: {
+      hu: "Ebben a kategóriában most nincs esemény. Nézzen szét a többi között!",
+      sk: "V tejto kategórii momentálne nie je žiadne podujatie. Pozrite si ostatné!",
+    },
+  },
+  booking: {
+    service: { hu: "Mit szeretne intézni?", sk: "Čo potrebujete vybaviť?" },
+    day: { hu: "Válasszon napot", sk: "Vyberte deň" },
+    slot: { hu: "Válasszon időpontot (minta)", sk: "Vyberte čas (ukážka)" },
+    submit: { hu: "Foglalás kipróbálása", sk: "Vyskúšať rezerváciu" },
+    missingDay: { hu: "Kérjük, válasszon napot.", sk: "Vyberte, prosím, deň." },
+    missingSlot: { hu: "Kérjük, válasszon időpontot.", sk: "Vyberte, prosím, čas." },
+    resultTitle: { hu: "Így nézne ki a kész foglalás", sk: "Takto by vyzerala hotová rezervácia" },
+    again: { hu: "Új próba", sk: "Skúsiť znova" },
+  },
+  submitEvent: {
+    stepWhat: { hu: "1. Mi az esemény?", sk: "1. Čo je to za podujatie?" },
+    stepWhen: { hu: "2. Mikor és hol?", sk: "2. Kedy a kde?" },
+    stepParticipation: { hu: "3. Részvétel", sk: "3. Účasť" },
+    stepOrganizer: { hu: "4. Szervező", sk: "4. Organizátor" },
+    title: { hu: "Esemény neve", sk: "Názov podujatia" },
+    titleExample: { hu: "pl. Szenior torna", sk: "napr. Cvičenie pre seniorov" },
+    category: { hu: "Kategória", sk: "Kategória" },
+    description: { hu: "Rövid leírás", sk: "Krátky opis" },
+    descriptionExample: {
+      hu: "Mire számíthat, aki eljön? Mit hozzon magával?",
+      sk: "Čo môžu návštevníci očakávať? Čo si majú priniesť?",
+    },
+    date: { hu: "Dátum", sk: "Dátum" },
+    time: { hu: "Kezdés", sk: "Začiatok" },
+    repeat: { hu: "Ismétlődik?", sk: "Opakuje sa?" },
+    repeatOptions: [
+      { hu: "Egyszeri alkalom", sk: "Jednorazovo" },
+      { hu: "Minden héten", sk: "Každý týždeň" },
+      { hu: "Kéthetente", sk: "Každé dva týždne" },
+      { hu: "Havonta", sk: "Každý mesiac" },
+    ],
+    place: { hu: "Helyszín", sk: "Miesto" },
+    otherPlace: { hu: "Egyéb helyszín", sk: "Iné miesto" },
+    otherPlaceName: { hu: "Helyszín megnevezése", sk: "Názov miesta" },
+    fee: { hu: "Belépés", sk: "Vstup" },
+    free: { hu: "Ingyenes", sk: "Zadarmo" },
+    paid: { hu: "Belépődíjas", sk: "So vstupným" },
+    registration: { hu: "Kell előre jelentkezni?", sk: "Treba sa vopred prihlásiť?" },
+    registrationNo: { hu: "Nem", sk: "Nie" },
+    registrationYes: { hu: "Igen", sk: "Áno" },
+    registrationNeeded: { hu: "Előzetes jelentkezéssel", sk: "S prihlásením vopred" },
+    image: { hu: "Kép (nem kötelező)", sk: "Obrázok (nepovinné)" },
+    organizer: { hu: "Név vagy egyesület", sk: "Meno alebo spolok" },
+    contact: { hu: "Telefon vagy e-mail", sk: "Telefón alebo e-mail" },
+    organizerPrivate: {
+      hu: "Éles oldalon ezeket csak a hivatal látja, nyilvánosan nem jelennek meg.",
+      sk: "Na ostrej stránke tieto údaje vidí iba úrad, verejne sa nezobrazia.",
+    },
+    submit: { hu: "Beküldés kipróbálása", sk: "Vyskúšať odoslanie" },
+    preview: { hu: "Élő előnézet", sk: "Živý náhľad" },
+    previewIntro: { hu: "Így jelenne meg az események között:", sk: "Takto by sa zobrazilo medzi podujatiami:" },
+    previewTitle: { hu: "Esemény neve", sk: "Názov podujatia" },
+    previewDescription: { hu: "Rövid leírás az eseményről.", sk: "Krátky opis podujatia." },
+    resultTitle: { hu: "Köszönjük, hogy kipróbálta!", sk: "Ďakujeme za vyskúšanie!" },
+    again: { hu: "Új esemény", sk: "Nové podujatie" },
+  },
+  newsletter: {
+    name: { hu: "Név", sk: "Meno" },
+    email: { hu: "E-mail-cím", sk: "E-mailová adresa" },
+    submit: { hu: "Feliratkozás kipróbálása", sk: "Vyskúšať prihlásenie" },
+    resultTitle: { hu: "Köszönjük, hogy kipróbálta!", sk: "Ďakujeme za vyskúšanie!" },
+    again: { hu: "Vissza az űrlaphoz", sk: "Späť na formulár" },
+  },
+} satisfies UiTexts;
+
+type UiTexts = { [key: string]: LocalizedText | LocalizedText[] | UiTexts };

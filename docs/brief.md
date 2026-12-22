@@ -11,15 +11,29 @@
 ## Fő cél
 <hívás, foglalás, rendelés, információ>
 
-## Szekciók
-- [ ] Hero
-- [ ] Szolgáltatások / termékek
+## Szekciók (sorrend és kapcsolás: `content/site.ts`)
+- [ ] Nyitókép (hero)
+- [ ] Gyorsgombok
+- [ ] Közleménysáv
+- [ ] Események (kategóriák: )
+- [ ] Esemény beküldése (demó űrlap)
+- [ ] Látnivalók
+- [ ] Élő adatok (csak valódi adatforrással!)
+- [ ] Helyi partnerek
+- [ ] Időpontfoglalás (demó űrlap)
+- [ ] Hírek
+- [ ] Szolgáltatások / gyakori ügyek
+- [ ] Letölthető dokumentumok
 - [ ] Galéria
-- [ ] Nyitvatartás
-- [ ] Térkép, elérhetőség
-- [ ] Hírek / események
 - [ ] Vélemények (csak valós vélemény!)
+- [ ] Hírlevél (demó űrlap)
+- [ ] Nyitvatartás
 - [ ] Kapcsolat
+- [ ] Térkép, megközelítés
+
+## Nyelvek
+- Második nyelv (nincs / melyik):
+- Ki ellenőrzi a fordítást:
 
 ## Hangulat
 - Színek:
