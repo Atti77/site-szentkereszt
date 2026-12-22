@@ -25,7 +25,12 @@ export function BookingForm({ content, locale }: { content: BookingContent; loca
   const [sent, setSent] = useState(false);
 
   const service = content.services.find(({ id }) => id === serviceId) ?? content.services[0];
+  const slots = day ? (content.slotsByWeekday[weekday(day)] ?? []) : [];
   const days = today ? Array.from({ length: content.daysShown }, (_, index) => addDays(today, index + 1)) : [];
+
+  function isClosed(iso: string): boolean {
+    return !content.slotsByWeekday[weekday(iso)]?.length || Boolean(content.closedDates?.includes(iso));
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -72,9 +77,18 @@ export function BookingForm({ content, locale }: { content: BookingContent; loca
         className="grid gap-2 sm:grid-cols-2"
         value={serviceId}
         onChange={setServiceId}
-        choices={content.services.map(({ id, label }) => ({
+        choices={content.services.map(({ id, label, note }) => ({
           value: id,
-          label: <Text text={label} locale={locale} />,
+          label: (
+            <span>
+              <Text text={label} locale={locale} />
+              {note && (
+                <span className="block text-xs font-normal">
+                  <Text text={note} locale={locale} />
+                </span>
+              )}
+            </span>
+          ),
         }))}
       />
       <div className="min-h-32">
@@ -90,7 +104,7 @@ export function BookingForm({ content, locale }: { content: BookingContent; loca
             }}
             choices={days.map((iso) => ({
               value: iso,
-              disabled: !content.openWeekdays.includes(weekday(iso)),
+              disabled: isClosed(iso),
               label: (
                 <span className="leading-tight">
                   <span className="sr-only">
@@ -114,7 +128,7 @@ export function BookingForm({ content, locale }: { content: BookingContent; loca
           className="grid grid-cols-3 gap-2 sm:grid-cols-4"
           value={slot}
           onChange={setSlot}
-          choices={content.slots.map((time, index) => ({
+          choices={slots.map((time, index) => ({
             value: time,
             label: time,
             disabled: isSampleTaken(day, index),

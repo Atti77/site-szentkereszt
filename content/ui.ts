@@ -12,6 +12,7 @@ export const ui = {
   language: { hu: "Nyelv", sk: "Jazyk" },
   call: { hu: "Hívás", sk: "Zavolať" },
   sample: { hu: "Minta", sk: "Ukážka" },
+  illustration: { hu: "Illusztráció", sk: "Ilustrácia" },
   readMore: { hu: "Részletek", sk: "Podrobnosti" },
   download: { hu: "Letöltés", sk: "Stiahnuť" },
   missingFile: "[HELYKITÖLTŐ: letölthető fájl]",

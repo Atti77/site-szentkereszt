@@ -53,20 +53,20 @@ export function Header({
 
   return (
     <header ref={header} className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="mx-auto flex h-17 max-w-6xl items-center justify-between gap-3 px-5">
+      <div className="mx-auto flex h-17 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-5">
         <a href={homeHref} className="flex min-w-0 items-center gap-2.5">
           {brand.logo?.src ? (
             <Image src={brand.logo.src} alt="" width={40} height={40} className="size-10 object-contain" />
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-10 shrink-0 place-items-center rounded-field bg-primary font-heading font-bold text-surface"
+              className="hidden size-10 shrink-0 place-items-center rounded-field bg-primary font-heading font-bold text-surface sm:grid"
             >
               {brand.initial}
             </span>
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block truncate font-heading text-lg font-bold text-primary">
+            <span className="block truncate font-heading text-[15px] font-bold text-primary sm:text-lg">
               <Text text={brand.name} locale={locale} />
             </span>
             <span className="hidden text-xs text-text-muted sm:block lg:hidden xl:block">
@@ -76,10 +76,10 @@ export function Header({
         </a>
 
         <nav aria-label={t(ui.mainMenu, locale)} className="hidden lg:block">
-          <MenuLinks menu={menu} locale={locale} className="flex gap-1" />
+          <MenuLinks menu={menu} locale={locale} className="flex xl:gap-1" />
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {languages.length > 0 && (
             <nav aria-label={t(ui.language, locale)}>
               <ul className="flex overflow-hidden rounded-full border border-line-strong text-xs font-semibold">
@@ -104,7 +104,7 @@ export function Header({
             <a
               href={`tel:${phoneNumber}`}
               aria-label={t(ui.call, locale)}
-              className="grid size-11 place-items-center rounded-full bg-accent-strong text-surface lg:hidden"
+              className="grid size-11 place-items-center rounded-full bg-accent-strong text-surface max-[359px]:hidden lg:hidden"
             >
               <Phone aria-hidden="true" className="size-5" />
             </a>
@@ -155,7 +155,7 @@ function MenuLinks({
           <a
             href={item.href}
             onClick={onSelect}
-            className="flex min-h-11 items-center rounded-field px-2.5 text-[15px] font-medium text-text-muted transition hover:bg-surface-muted hover:text-primary"
+            className="flex min-h-11 items-center rounded-field px-2.5 text-[15px] font-medium whitespace-nowrap lg:px-2 xl:px-2.5 text-text-muted transition hover:bg-surface-muted hover:text-primary"
           >
             <Text text={item.label} locale={locale} />
           </a>

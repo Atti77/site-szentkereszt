@@ -10,6 +10,7 @@ import { LocationMap } from "@/components/sections/LocationMap";
 import { News } from "@/components/sections/News";
 import { Newsletter } from "@/components/sections/Newsletter";
 import { Notice } from "@/components/sections/Notice";
+import { Office } from "@/components/sections/Office";
 import { OpeningHours } from "@/components/sections/OpeningHours";
 import { Partners } from "@/components/sections/Partners";
 import { QuickLinks } from "@/components/sections/QuickLinks";
@@ -64,6 +65,8 @@ export function SiteSection({
       return <Newsletter content={content.newsletter} locale={locale} />;
     case "openingHours":
       return <OpeningHours content={content.openingHours} locale={locale} />;
+    case "office":
+      return <Office content={content.office} locale={locale} />;
     case "map":
       return <LocationMap content={content.map} locale={locale} />;
     case "contact":

@@ -13,7 +13,7 @@ export function Sights({ content, locale }: { content: SightsContent; locale: st
     <Section heading={content} locale={locale}>
       {feature && (
         <div className="on-dark relative mb-4 flex min-h-80 items-end overflow-hidden rounded-panel bg-primary-light p-6 text-surface sm:p-8">
-          <Picture image={feature.image} locale={locale} sizes="(min-width: 1152px) 1112px, 100vw" />
+          <Picture image={feature.image} locale={locale} sizes="(min-width: 1152px) 1112px, 100vw" labelPosition="top" />
           <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/80 to-primary/10" />
           <div className="relative max-w-xl">
             <h3 className="text-3xl text-surface">

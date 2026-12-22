@@ -57,7 +57,7 @@ export function Footer({ content, locale }: { content: FooterContent; locale: st
             <Text text={content.copyright} locale={locale} />
           </p>
           <p>
-            <Text text={ui.builtBy} locale={locale} /> <strong className="text-accent-on-dark">Netvibe</strong>
+            <Text text={ui.builtBy} locale={locale} /> <strong className="text-accent-on-dark">NetVibe</strong>
           </p>
         </div>
       </Container>

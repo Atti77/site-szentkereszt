@@ -27,7 +27,7 @@ export function Hero({
     >
       {content.image?.src && (
         <>
-          <Picture image={content.image} locale={locale} sizes="100vw" priority />
+          <Picture image={content.image} locale={locale} sizes="100vw" priority labelPosition="top" />
           <div className="absolute inset-0 bg-linear-to-r from-primary via-primary/85 to-primary/60" />
         </>
       )}

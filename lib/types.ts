@@ -10,6 +10,8 @@ export type SiteImage = {
   /** Path under `public/`. Leave out to show the neutral placeholder. */
   src?: string;
   alt: LocalizedText;
+  /** Shows an "Illusztráció" label: the picture was not taken at the place it stands for. */
+  illustration?: boolean;
 };
 
 export type LinkItem = {
@@ -101,11 +103,11 @@ export type PartnersContent = SectionHeading & { items: (LinkItem & { icon: Icon
 
 export type BookingContent = SectionHeading & {
   steps: { title: LocalizedText; text: LocalizedText }[];
-  services: { id: string; label: LocalizedText }[];
-  /** 0 = Sunday ... 6 = Saturday */
-  openWeekdays: number[];
-  /** HH:MM */
-  slots: string[];
+  services: { id: string; label: LocalizedText; /** e.g. "30 perc" */ note?: LocalizedText }[];
+  /** Weekday (0 = Sunday ... 6 = Saturday) -> starting times as HH:MM. Missing days are closed. */
+  slotsByWeekday: { [weekday: number]: string[] };
+  /** YYYY-MM-DD: public holidays and other days without reception. */
+  closedDates?: string[];
   daysShown: number;
 };
 
@@ -151,6 +153,16 @@ export type OpeningHoursContent = SectionHeading & {
   note?: LocalizedText;
 };
 
+/** Contact, opening hours and common matters side by side. The contact data comes from `site.contact`. */
+export type OfficeContent = SectionHeading & {
+  name: LocalizedText;
+  action?: LinkItem;
+  /** Route planning target; leave out to hide the link. */
+  destination?: { label: LocalizedText; query: string };
+  hours: { title: LocalizedText; days: OpeningHoursContent["days"] };
+  matters: { title: LocalizedText; items: (LinkItem & { icon: IconName })[] };
+};
+
 export type MapContent = SectionHeading & {
   image?: SiteImage;
   /** Address or "lat,lng" for route planning. Leave out until it is known. */
@@ -194,6 +206,7 @@ export type SectionContents = {
   gallery: GalleryContent;
   newsletter: NewsletterContent;
   openingHours: OpeningHoursContent;
+  office: OfficeContent;
   map: MapContent;
   contact: ContactContent;
   testimonials: TestimonialsContent;

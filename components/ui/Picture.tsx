@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { Text } from "@/components/ui/Text";
+import { ui } from "@/content/ui";
 import { t } from "@/lib/i18n";
 import type { SiteImage } from "@/lib/types";
 
@@ -10,16 +12,36 @@ import type { SiteImage } from "@/lib/types";
  * is not configured yet or fails to load.
  */
 export function Picture({
-  image,
-  locale,
-  sizes,
-  priority = false,
-}: {
+  labelPosition = "bottom",
+  ...props
+}: PictureProps & {
+  /** Corner of the "Illusztráció" label on the right side. */
+  labelPosition?: "top" | "bottom";
+}) {
+  return (
+    <>
+      <PictureContent {...props} />
+      {props.image?.illustration && (
+        <span
+          className={`absolute right-2.5 z-10 rounded-full bg-primary/85 px-2 py-0.5 text-xs text-surface ${
+            labelPosition === "top" ? "top-2.5" : "bottom-2.5"
+          }`}
+        >
+          <Text text={ui.illustration} locale={props.locale} />
+        </span>
+      )}
+    </>
+  );
+}
+
+type PictureProps = {
   image?: SiteImage;
   locale: string;
   sizes: string;
   priority?: boolean;
-}) {
+};
+
+function PictureContent({ image, locale, sizes, priority = false }: PictureProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const src = image?.src;
   if (!src || src === failedSrc) return <PicturePlaceholder label={image && t(image.alt, locale)} />;
@@ -30,6 +52,7 @@ export function Picture({
       fill
       sizes={sizes}
       preload={priority}
+      fetchPriority={priority ? "high" : undefined}
       className="object-cover"
       onError={() => setFailedSrc(src)}
       // The image may have failed before React attached onError.

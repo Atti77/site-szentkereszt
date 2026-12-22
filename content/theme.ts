@@ -1,10 +1,15 @@
-import { Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import type { EventCategoryId } from "@/lib/types";
 
-// Fonts: replace the two imports above and the calls below.
-// Keep "latin-ext", it contains the Hungarian ő and ű.
-const heading = Fraunces({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--site-font-heading" });
-const body = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--site-font-body" });
+// Fraunces and Inter (OFL license), cut down to the Hungarian and Slovak characters: 86 kB instead of 204 kB,
+// which the mobile loading speed needs. For another language or font make a new subset (see README.md).
+const heading = localFont({
+  src: "../assets/fonts/fraunces.woff2",
+  weight: "400 700",
+  adjustFontFallback: "Times New Roman",
+  variable: "--site-font-heading",
+});
+const body = localFont({ src: "../assets/fonts/inter.woff2", weight: "400 700", variable: "--site-font-body" });
 
 /**
  * Look of the site. After changing colors, check the contrast:
