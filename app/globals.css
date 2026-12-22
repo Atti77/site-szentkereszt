@@ -8,6 +8,7 @@
   --color-accent-strong: var(--site-accent-strong);
   --color-accent-on-dark: var(--site-accent-on-dark);
   --color-accent-soft: var(--site-accent-soft);
+  --color-danger: var(--site-danger);
   --color-background: var(--site-background);
   --color-surface: var(--site-surface);
   --color-surface-muted: var(--site-surface-muted);

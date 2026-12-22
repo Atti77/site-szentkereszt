@@ -541,6 +541,7 @@ export const site: SiteConfig = {
         },
       ],
       copyright: { hu: "Koncepció, mintaadatokkal", sk: "Koncept s ukážkovými údajmi" },
+      adminLink: { label: { hu: "Hivatali felület (bemutató)", sk: "Rozhranie úradu (ukážka)" }, href: "/admin/" },
     },
 
     // -------------------------------------------------------------------------

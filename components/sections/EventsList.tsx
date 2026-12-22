@@ -3,9 +3,12 @@
 import { useState } from "react";
 import { Bell } from "lucide-react";
 import { EventCard, type DateLabels } from "@/components/ui/EventCard";
+import { EventExtras } from "@/components/ui/EventExtras";
 import { EmptyMessage } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
 import { ui } from "@/content/ui";
+import { eventDateLabels, nextOccurrence } from "@/lib/dates";
+import { approvedEvents, useDemoState } from "@/lib/demoStore";
 import { t } from "@/lib/i18n";
 import type { EventCategory, LinkItem, LocalizedText, SiteEvent } from "@/lib/types";
 import { useToday } from "@/lib/useToday";
@@ -28,7 +31,15 @@ export function EventsList({
   const [filter, setFilter] = useState<string>(ALL);
   const today = useToday();
 
-  const upcoming = events.filter((event) => event.sample || !today || event.date >= today);
+  const demo = useDemoState();
+
+  const accepted = approvedEvents(demo).map((event) => {
+    const date = nextOccurrence(event.date, event.participation.repeat, today ?? event.date) ?? event.date;
+    return { ...event, date, dateLabels: eventDateLabels(date, locale) };
+  });
+  const upcoming = [...events, ...accepted]
+    .filter((event) => event.sample || !today || event.date >= today)
+    .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
   if (upcoming.length === 0) {
     return (
       <EmptyMessage>
@@ -63,7 +74,7 @@ export function EventsList({
         ) : (
           <ul className={`grid gap-4 sm:grid-cols-2 ${upcoming.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {visible.map((event) => (
-              <li key={`${event.date}-${event.time}-${t(event.title, locale)}`}>
+              <li key={event.id ?? `${event.date}-${event.time}-${t(event.title, locale)}`}>
                 <EventCard
                   title={event.title}
                   category={categories.find(({ id }) => id === event.category) ?? categories[0]}
@@ -76,6 +87,7 @@ export function EventsList({
                   sample={event.sample}
                   locale={locale}
                 >
+                  {event.participation && <EventExtras {...event.participation} locale={locale} />}
                   {notifyLink?.href && (
                     <a
                       href={notifyLink.href}

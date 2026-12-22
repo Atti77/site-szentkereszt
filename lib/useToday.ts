@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};
 
-function localToday(): string {
+/** The current day in the visitor's time zone. */
+export function localToday(): string {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");

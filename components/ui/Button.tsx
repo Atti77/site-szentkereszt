@@ -8,6 +8,7 @@ const variants = {
   dark: "bg-primary text-surface shadow-sm hover:bg-primary-light",
   ghost: "border border-surface/40 bg-surface/10 text-surface hover:bg-surface/20",
   outline: "border border-line-strong bg-surface text-primary hover:border-primary",
+  danger: "bg-danger text-surface shadow-sm hover:brightness-90",
 };
 
 type Variant = keyof typeof variants;
@@ -38,17 +39,27 @@ export function Button({
   type = "button",
   variant = "primary",
   fullWidth = false,
+  disabled = false,
+  id,
   onClick,
   children,
 }: {
   type?: "button" | "submit";
   variant?: Variant;
   fullWidth?: boolean;
+  disabled?: boolean;
+  id?: string;
   onClick?: () => void;
   children: ReactNode;
 }) {
   return (
-    <button type={type} onClick={onClick} className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""}`}>
+    <button
+      type={type}
+      id={id}
+      disabled={disabled}
+      onClick={onClick}
+      className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""}`}
+    >
       {children}
     </button>
   );

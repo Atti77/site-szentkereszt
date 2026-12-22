@@ -1,4 +1,5 @@
 import { Header } from "@/components/layout/Header";
+import { UrgentBanner } from "@/components/layout/UrgentBanner";
 import { SiteSection } from "@/components/sections";
 import { Text } from "@/components/ui/Text";
 import { site } from "@/content/site";
@@ -31,6 +32,7 @@ export default async function Page({ params }: { params: Promise<{ locale?: stri
           <Text text={site.sampleBanner.text} locale={locale} />
         </aside>
       )}
+      <UrgentBanner locale={locale} />
       <Header
         brand={site.brand}
         phoneNumber={site.contact.phone.number}

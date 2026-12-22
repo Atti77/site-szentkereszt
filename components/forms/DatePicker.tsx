@@ -32,7 +32,8 @@ export function DatePicker({
   controlProps: FieldControlProps;
 }) {
   const [open, setOpen] = useState(false);
-  const [focused, setFocused] = useState(value ?? min);
+  const clamp = (iso: string) => (iso < min ? min : iso);
+  const [focused, setFocused] = useState(clamp(value ?? min));
   const wrapper = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const grid = useRef<HTMLTableElement>(null);
@@ -58,12 +59,11 @@ export function DatePicker({
   }, [open]);
 
   const isFirstMonth = focused.slice(0, 7) <= min.slice(0, 7);
-  const clamp = (iso: string) => (iso < min ? min : iso);
 
   function toggle() {
     if (!open) {
       moveFocus.current = true;
-      setFocused(value ?? min);
+      setFocused(clamp(value ?? min));
     }
     setOpen(!open);
   }

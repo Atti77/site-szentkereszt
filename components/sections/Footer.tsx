@@ -56,6 +56,13 @@ export function Footer({ content, locale }: { content: FooterContent; locale: st
           <p>
             <Text text={content.copyright} locale={locale} />
           </p>
+          {content.adminLink?.href && (
+            <p>
+              <a href={content.adminLink.href} className="inline-block min-h-6 underline hover:no-underline">
+                <Text text={content.adminLink.label} locale={locale} />
+              </a>
+            </p>
+          )}
           <p>
             <Text text={ui.builtBy} locale={locale} /> <strong className="text-accent-on-dark">NetVibe</strong>
           </p>
