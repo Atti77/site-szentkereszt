@@ -81,7 +81,7 @@ export function UrgentPanel({
         <form noValidate onSubmit={publish} className={`${cardClass} min-w-0 p-4 sm:p-5`}>
           <ChoiceGroup
             legend={texts.template}
-            className="grid grid-cols-2 gap-2"
+            className="grid gap-2 min-[440px]:grid-cols-2"
             value={templateId}
             onChange={chooseTemplate}
             choices={texts.templates.map(({ id, icon, title }) => ({ value: id, icon, label: title }))}

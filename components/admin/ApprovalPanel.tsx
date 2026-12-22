@@ -201,7 +201,7 @@ function EditForm({
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const valid = state.validate(event.currentTarget);
+    const valid = state.validate(event.currentTarget, submission);
     if (valid) onSave({ ...submission, ...submissionFields(valid, places, locale, submission) });
   }
 
@@ -216,7 +216,7 @@ function EditForm({
     >
       <EventFields state={state} places={places} categories={categories} locale={locale} />
       <div className="grid gap-2.5 sm:flex sm:flex-wrap">
-        <Button type="submit" variant="dark">
+        <Button type="submit" variant="dark" disabled={state.imageLoading}>
           {texts.save}
         </Button>
         <Button variant="outline" onClick={onCancel}>

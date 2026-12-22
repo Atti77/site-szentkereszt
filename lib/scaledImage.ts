@@ -2,8 +2,9 @@ const MAX_SIZE = 800;
 
 /** The picture as a small JPEG data URL, so several fit into localStorage. Null when it cannot be opened. */
 export async function scaledImage(file: File): Promise<string | null> {
+  let bitmap: ImageBitmap | undefined;
   try {
-    const bitmap = await createImageBitmap(file);
+    bitmap = await createImageBitmap(file);
     const scale = Math.min(1, MAX_SIZE / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -14,9 +15,10 @@ export async function scaledImage(file: File): Promise<string | null> {
     context.fillStyle = "white";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
     return canvas.toDataURL("image/jpeg", 0.75);
   } catch {
     return null;
+  } finally {
+    bitmap?.close();
   }
 }

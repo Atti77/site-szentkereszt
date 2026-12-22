@@ -81,7 +81,7 @@ export function SubmitEventForm({
           <form noValidate onSubmit={submit}>
             <DemoNote text={texts.demoNote} locale={locale} />
             <EventFields state={state} places={content.places} categories={categories} locale={locale} />
-            <Button type="submit" fullWidth>
+            <Button type="submit" fullWidth disabled={state.imageLoading}>
               <Text text={texts.submit} locale={locale} />
             </Button>
             <div role="alert">

@@ -16,15 +16,15 @@ const WEEKS_AHEAD = 8;
 
 const eventKey = (event: SiteEvent) => event.id ?? `${event.date}-${event.time}-${t(event.title, locale)}`;
 
-/** The coming weeks that have at least one event, starting with next week. */
+/** The coming weeks that have at least one event, starting with the rest of this week. */
 function weeksWithEvents(events: SiteEvent[], today: string) {
-  const nextMonday = addDays(today, 7 - ((weekday(today) + 6) % 7));
+  const thisMonday = addDays(today, -((weekday(today) + 6) % 7));
   return Array.from({ length: WEEKS_AHEAD }, (_, index) => {
-    const start = addDays(nextMonday, index * 7);
+    const start = addDays(thisMonday, index * 7);
     const end = addDays(start, 6);
     const items = events
       .flatMap((event) => {
-        const date = nextOccurrence(event.date, event.participation?.repeat ?? 0, start);
+        const date = nextOccurrence(event.date, event.participation?.repeat ?? 0, start < today ? today : start);
         return date && date <= end ? [{ ...event, date }] : [];
       })
       .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));

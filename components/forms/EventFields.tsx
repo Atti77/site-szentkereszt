@@ -5,8 +5,10 @@ import { Lock } from "lucide-react";
 import { DatePicker } from "@/components/forms/DatePicker";
 import { ChoiceGroup, Field, fieldClass, focusFirstInvalid, withoutErrorsOf } from "@/components/forms/fields";
 import { Button } from "@/components/ui/Button";
+import { Picture } from "@/components/ui/Picture";
 import { Text } from "@/components/ui/Text";
 import { ui } from "@/content/ui";
+import { nextOccurrence } from "@/lib/dates";
 import { DEFAULT_LOCALE, t } from "@/lib/i18n";
 import { scaledImage } from "@/lib/scaledImage";
 import type { EventCategory, EventCategoryId, LocalizedText, Repeat, Submission } from "@/lib/types";
@@ -113,14 +115,22 @@ export function submissionFields(
 export function useEventForm(initial: EventFormState, places: LocalizedText[]) {
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState<Errors>({});
+  /** Saving has to wait, otherwise the new picture would be left out. */
+  const [imageLoading, setImageLoading] = useState(false);
 
   function update(change: Partial<EventFormState>) {
     setForm((current) => ({ ...current, ...change }));
     setErrors((current) => withoutErrorsOf(current, change));
   }
 
-  /** The form when everything is filled in; otherwise shows the errors and returns null. */
-  function validate(element: HTMLFormElement): ValidEventForm | null {
+  /**
+   * The form when everything is filled in; otherwise shows the errors and returns null.
+   * With `original` its own past date may stay when the event can still be accepted: a sample or a repeating one.
+   */
+  function validate(element: HTMLFormElement, original?: Submission): ValidEventForm | null {
+    const today = localToday();
+    const canKeepDate = (date: string) =>
+      date === original?.date && (original.sample || nextOccurrence(date, form.repeat, today) !== null);
     const found: Errors = {};
     for (const field of ["title", "description", "organizer", "contact"] as const) {
       if (!form[field].trim()) found[field] = ui.form.required;
@@ -128,7 +138,7 @@ export function useEventForm(initial: EventFormState, places: LocalizedText[]) {
     if (form.place === places.length && !form.otherPlace.trim()) found.otherPlace = ui.form.required;
     const { date } = form;
     if (!date) found.date = ui.form.requiredDate;
-    else if (date < localToday()) found.date = ui.form.pastDate;
+    else if (date < today && !canKeepDate(date)) found.date = ui.form.pastDate;
 
     setErrors(found);
     if (date && Object.keys(found).length === 0) return { ...form, date };
@@ -145,12 +155,12 @@ export function useEventForm(initial: EventFormState, places: LocalizedText[]) {
     setErrors((current) => ({ ...current, [field]: error }));
   }
 
-  return { form, errors, update, validate, reset, showError };
+  return { form, errors, imageLoading, setImageLoading, update, validate, reset, showError };
 }
 
 /** The fields of an event, shared by the public form and the office page. */
 export function EventFields({
-  state: { form, errors, update, showError },
+  state: { form, errors, setImageLoading, update, showError },
   places,
   categories,
   locale,
@@ -166,14 +176,23 @@ export function EventFields({
   const isOtherPlace = form.place === places.length;
 
   async function chooseImage(file: File | undefined) {
-    latestFile.current = file;
-    update({ image: undefined });
+    // Closing the file window without a choice keeps the current picture.
     if (!file) return;
+    latestFile.current = file;
+    setImageLoading(true);
     const image = await scaledImage(file);
     // Another picture may have been chosen in the meantime.
     if (latestFile.current !== file) return;
+    setImageLoading(false);
     if (image) update({ image });
     else showError("image", texts.imageFailed);
+  }
+
+  function removeImage() {
+    latestFile.current = undefined;
+    setImageLoading(false);
+    setImageInputKey((key) => key + 1);
+    update({ image: undefined });
   }
 
   return (
@@ -340,15 +359,14 @@ export function EventFields({
           )}
         </Field>
         {form.image && (
-          <Button
-            variant="outline"
-            onClick={() => {
-              setImageInputKey((key) => key + 1);
-              chooseImage(undefined);
-            }}
-          >
-            <Text text={texts.removeImage} locale={locale} />
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative h-20 w-32 overflow-hidden rounded-field">
+              <Picture image={{ src: form.image, alt: "" }} locale={locale} sizes="128px" />
+            </div>
+            <Button variant="outline" onClick={removeImage}>
+              <Text text={texts.removeImage} locale={locale} />
+            </Button>
+          </div>
         )}
       </fieldset>
 

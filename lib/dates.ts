@@ -28,10 +28,16 @@ export function addMonths(iso: string, months: number): string {
 export function nextOccurrence(date: string, repeat: Repeat, from: string): string | null {
   if (date >= from) return date;
   if (repeat === 0) return null;
-  for (let count = 1; ; count++) {
-    const next = repeat === 3 ? addMonths(date, count) : addDays(date, count * repeat * 7);
-    if (next >= from) return next;
+  if (repeat === 3) {
+    const [year, month] = date.split("-").map(Number);
+    const [fromYear, fromMonth] = from.split("-").map(Number);
+    const months = (fromYear - year) * 12 + fromMonth - month;
+    const next = addMonths(date, months);
+    return next >= from ? next : addMonths(date, months + 1);
   }
+  const period = repeat * 7;
+  const daysPassed = (parseIsoDate(from).getTime() - parseIsoDate(date).getTime()) / 86_400_000;
+  return addDays(date, Math.ceil(daysPassed / period) * period);
 }
 
 export function weekday(iso: string): number {

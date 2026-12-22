@@ -18,7 +18,7 @@ let cachedRaw: string | null = null;
 let cachedState = initialState;
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
-const isText = (value: unknown) => typeof value === "string" || (isObject(value) && typeof value.hu === "string");
+const isText = (value: unknown) => typeof value === "string" || (isObject(value) && "hu" in value && Object.values(value).every((text) => typeof text === "string"));
 const isDate = (value: unknown) =>
   typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
@@ -29,6 +29,8 @@ function isSubmission(value: unknown): value is Submission {
     [value.id, value.category, value.time, value.organizer, value.contact].every((item) => typeof item === "string") &&
     [value.title, value.description, value.place].every(isText) &&
     isDate(value.date) &&
+    typeof value.paid === "boolean" &&
+    typeof value.registration === "boolean" &&
     [0, 1, 2, 3].includes(value.repeat as number) &&
     (value.image === undefined || typeof value.image === "string") &&
     (value.status === "pending" || value.status === "approved")
@@ -40,7 +42,8 @@ function isUrgentNotice(value: unknown): value is UrgentNotice {
     isObject(value) &&
     typeof value.title === "string" &&
     typeof value.text === "string" &&
-    typeof value.publishedAt === "number"
+    typeof value.publishedAt === "number" &&
+    !Number.isNaN(new Date(value.publishedAt).getTime())
   );
 }
 
