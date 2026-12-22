@@ -1,3 +1,5 @@
+import type { Repeat } from "@/lib/types";
+
 // Calendar days are handled as YYYY-MM-DD strings and computed in UTC,
 // so the visitor's time zone never shifts a date.
 
@@ -20,6 +22,22 @@ export function addMonths(iso: string, months: number): string {
   const [year, month, day] = iso.split("-").map(Number);
   const lastDay = new Date(Date.UTC(year, month + months, 0)).getUTCDate();
   return toIsoDate(new Date(Date.UTC(year, month - 1 + months, Math.min(day, lastDay))));
+}
+
+/** The first day of the event on or after `from`; null when it is already over. */
+export function nextOccurrence(date: string, repeat: Repeat, from: string): string | null {
+  if (date >= from) return date;
+  if (repeat === 0) return null;
+  if (repeat === 3) {
+    const [year, month] = date.split("-").map(Number);
+    const [fromYear, fromMonth] = from.split("-").map(Number);
+    const months = (fromYear - year) * 12 + fromMonth - month;
+    const next = addMonths(date, months);
+    return next >= from ? next : addMonths(date, months + 1);
+  }
+  const period = repeat * 7;
+  const daysPassed = (parseIsoDate(from).getTime() - parseIsoDate(date).getTime()) / 86_400_000;
+  return addDays(date, Math.ceil(daysPassed / period) * period);
 }
 
 export function weekday(iso: string): number {
@@ -49,4 +67,12 @@ export function eventDateLabels(iso: string, locale: string) {
     month: formatDate(iso, locale, { month: "short" }).replace(".", ""),
     full: formatDate(iso, locale, { year: "numeric", month: "long", day: "numeric" }),
   };
+}
+
+/** e.g. "jan. 11–17." */
+export function formatDateRange(from: string, to: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" }).formatRange(
+    parseIsoDate(from),
+    parseIsoDate(to),
+  );
 }

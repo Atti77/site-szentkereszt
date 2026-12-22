@@ -1,7 +1,7 @@
 import {
-  Baby, Backpack, Bell, Building2, CalendarDays, CalendarPlus, Church, CircleCheck, FileText, Flower2,
+  Baby, Backpack, Bell, Building2, CalendarDays, CalendarPlus, Church, CircleCheck, Construction, Droplets, FileText, Flower2,
   HandHeart, Hotel, Inbox, Landmark, Mail, MapPin, Megaphone, Mountain, Phone, Receipt, Scale, Snowflake,
-  Sparkles, Stethoscope, Trash2, Trophy, UtensilsCrossed, Users, type LucideIcon,
+  Sparkles, Stethoscope, Trash2, Trophy, UtensilsCrossed, Users, Zap, type LucideIcon,
 } from "lucide-react";
 
 /** Icons that can be used by name in content/site.ts. Extend the list when needed. */
@@ -14,8 +14,10 @@ const icons = {
   calendarPlus: CalendarPlus,
   check: CircleCheck,
   church: Church,
+  construction: Construction,
   document: FileText,
   doctor: Stethoscope,
+  droplets: Droplets,
   flower: Flower2,
   handHeart: HandHeart,
   hotel: Hotel,
@@ -34,6 +36,7 @@ const icons = {
   trash: Trash2,
   trophy: Trophy,
   users: Users,
+  zap: Zap,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;

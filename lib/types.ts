@@ -61,6 +61,7 @@ export type EventCategoryId =
 export type EventCategory = { id: EventCategoryId; label: LocalizedText; icon: IconName };
 
 export type SiteEvent = {
+  id?: string;
   title: LocalizedText;
   category: EventCategoryId;
   /** YYYY-MM-DD. Past events disappear on their own, except samples. */
@@ -72,7 +73,32 @@ export type SiteEvent = {
   image?: SiteImage;
   /** Shows a "Minta" badge and keeps the event visible after its date. */
   sample?: boolean;
+  participation?: Participation;
 };
+
+/** Index of `ui.submitEvent.repeatOptions`: once, weekly, every two weeks, monthly. */
+export type Repeat = 0 | 1 | 2 | 3;
+export type Participation = { paid: boolean; registration: boolean; repeat: Repeat };
+
+/** An event sent in by a visitor. Rejected ones are deleted. */
+export type Submission = Participation & {
+  id: string;
+  status: "pending" | "approved";
+  title: LocalizedText;
+  description: LocalizedText;
+  category: EventCategoryId;
+  date: string;
+  time: string;
+  place: LocalizedText;
+  /** Data URL of the scaled down picture. */
+  image?: string;
+  /** Organizer and contact are for the office only, never show them on the public page. */
+  organizer: string;
+  contact: string;
+  sample?: boolean;
+};
+
+export type UrgentNotice = { title: string; text: string; /** Milliseconds since 1970. */ publishedAt: number };
 
 export type EventsContent = SectionHeading & {
   notifyLink?: LinkItem;
@@ -184,6 +210,8 @@ export type FooterContent = {
   about: LocalizedText;
   columns: { title: LocalizedText; links: LinkItem[] }[];
   copyright: LocalizedText;
+  /** Entrance of the office demo; leave out to hide it. */
+  adminLink?: LinkItem;
 };
 
 export type Phone = { display: LocalizedText; /** International format: +36301234567 */ number?: string };

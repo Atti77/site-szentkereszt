@@ -14,12 +14,12 @@ import type { LocalizedText } from "@/lib/types";
 export const fieldClass =
   "w-full min-h-11 rounded-field border border-line-strong bg-surface px-3 py-2.5 text-base text-text placeholder:text-text-muted aria-invalid:border-2 aria-invalid:border-accent-strong";
 
-export function DemoNote({ locale }: { locale: string }) {
+export function DemoNote({ text = ui.demo.note, locale }: { text?: LocalizedText; locale: string }) {
   return (
     <p className="mb-5 flex gap-2.5 rounded-field bg-accent-soft px-3.5 py-2.5 text-sm text-text">
       <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent-strong" />
       <span>
-        <Text text={ui.demo.note} locale={locale} />
+        <Text text={text} locale={locale} />
       </span>
     </p>
   );
@@ -28,12 +28,14 @@ export function DemoNote({ locale }: { locale: string }) {
 export function DemoResult({
   title,
   children,
+  note = ui.demo.nothingSent,
   resetLabel,
   onReset,
   locale,
 }: {
   title: LocalizedText;
   children?: ReactNode;
+  note?: LocalizedText;
   resetLabel: LocalizedText;
   onReset: () => void;
   locale: string;
@@ -48,7 +50,7 @@ export function DemoResult({
       </h3>
       {children}
       <p className="mx-auto my-4 max-w-md font-semibold text-text">
-        <Text text={ui.demo.nothingSent} locale={locale} />
+        <Text text={note} locale={locale} />
       </p>
       <Button variant="dark" onClick={onReset}>
         <Text text={resetLabel} locale={locale} />

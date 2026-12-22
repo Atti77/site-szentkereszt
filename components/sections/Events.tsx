@@ -6,9 +6,7 @@ import { availableLink } from "@/lib/site";
 import type { EventsContent } from "@/lib/types";
 
 export function Events({ content, locale }: { content: EventsContent; locale: string }) {
-  const events = [...content.items]
-    .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
-    .map((event) => ({ ...event, dateLabels: eventDateLabels(event.date, locale) }));
+  const events = content.items.map((event) => ({ ...event, dateLabels: eventDateLabels(event.date, locale) }));
   return (
     <Section heading={content} locale={locale}>
       <EventsList

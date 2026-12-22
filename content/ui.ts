@@ -41,6 +41,10 @@ export const ui = {
   form: {
     required: { hu: "Kérjük, töltse ki ezt a mezőt.", sk: "Vyplňte, prosím, toto pole." },
     requiredDate: { hu: "Kérjük, válasszon dátumot.", sk: "Vyberte, prosím, dátum." },
+    pastDate: {
+      hu: "Kérjük, mai vagy későbbi dátumot válasszon.",
+      sk: "Vyberte, prosím, dnešný alebo neskorší dátum.",
+    },
     requiredConsent: {
       hu: "A feliratkozáshoz el kell fogadnia a tájékoztatót.",
       sk: "Na prihlásenie je potrebný váš súhlas.",
@@ -110,16 +114,42 @@ export const ui = {
     organizer: { hu: "Név vagy egyesület", sk: "Meno alebo spolok" },
     contact: { hu: "Telefon vagy e-mail", sk: "Telefón alebo e-mail" },
     organizerPrivate: {
-      hu: "Éles oldalon ezeket csak a hivatal látja, nyilvánosan nem jelennek meg.",
-      sk: "Na ostrej stránke tieto údaje vidí iba úrad, verejne sa nezobrazia.",
+      hu: "Ezeket csak a hivatal látja, a főoldalon nem jelennek meg.",
+      sk: "Tieto údaje vidí iba úrad, na hlavnej stránke sa nezobrazia.",
     },
-    submit: { hu: "Beküldés kipróbálása", sk: "Vyskúšať odoslanie" },
+    submit: { hu: "Esemény beküldése", sk: "Odoslať podujatie" },
     preview: { hu: "Élő előnézet", sk: "Živý náhľad" },
     previewIntro: { hu: "Így jelenne meg az események között:", sk: "Takto by sa zobrazilo medzi podujatiami:" },
     previewTitle: { hu: "Esemény neve", sk: "Názov podujatia" },
     previewDescription: { hu: "Rövid leírás az eseményről.", sk: "Krátky opis podujatia." },
-    resultTitle: { hu: "Köszönjük, hogy kipróbálta!", sk: "Ďakujeme za vyskúšanie!" },
+    demoNote: {
+      hu: "Ez egy bemutató űrlap. Az adatok csak ebben a böngészőben maradnak, nem küldjük el őket senkinek.",
+      sk: "Toto je ukážkový formulár. Údaje zostanú iba v tomto prehliadači, nikomu ich neposielame.",
+    },
+    removeImage: { hu: "Kép eltávolítása", sk: "Odstrániť obrázok" },
+    imageFailed: {
+      hu: "Ezt a képet nem sikerült megnyitni. Kérjük, válasszon egy JPG vagy PNG képet.",
+      sk: "Tento obrázok sa nepodarilo otvoriť. Vyberte, prosím, obrázok JPG alebo PNG.",
+    },
+    saveFailed: {
+      hu: "Nem sikerült elmenteni az eseményt: a böngésző tárhelye megtelt, vagy le van tiltva. Próbálja meg kép nélkül!",
+      sk: "Podujatie sa nepodarilo uložiť: úložisko prehliadača je plné alebo zablokované. Skúste to bez obrázka!",
+    },
+    resultTitle: { hu: "Köszönjük!", sk: "Ďakujeme!" },
+    resultText: {
+      hu: "Az esemény a hivatal jóváhagyása után jelenik meg.",
+      sk: "Podujatie sa zobrazí po schválení úradom.",
+    },
+    resultNote: {
+      hu: "Bemutató: az esemény csak ebben a böngészőben van meg, nem küldtük el senkinek.",
+      sk: "Ukážka: podujatie je uložené iba v tomto prehliadači, nikomu sme ho neposlali.",
+    },
+    openAdmin: { hu: "Megnézem a hivatali felületen", sk: "Pozrieť v rozhraní úradu" },
     again: { hu: "Új esemény", sk: "Nové podujatie" },
+  },
+  urgentNotice: {
+    label: { hu: "Sürgős közlemény", sk: "Naliehavý oznam" },
+    published: { hu: "Közzétéve:", sk: "Zverejnené:" },
   },
   newsletter: {
     name: { hu: "Név", sk: "Meno" },

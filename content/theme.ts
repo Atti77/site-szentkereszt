@@ -28,6 +28,8 @@ export const theme = {
     /** Highlighted text on the dark primary color. */
     accentOnDark: "#ffb98a",
     accentSoft: "#fff1e8",
+    /** Urgent notices. */
+    danger: "#b91c1c",
     background: "#faf8f3",
     surface: "#ffffff",
     surfaceMuted: "#e9efe6",
