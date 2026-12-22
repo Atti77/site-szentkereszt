@@ -1,7 +1,7 @@
-# Weboldal-sablon
+# Pilisszentkereszt – bemutató oldal
 
-Statikus, backend nélküli weboldal helyi ügyfeleknek (Next.js, Tailwind CSS). Az első típus: **település**.
-A sablon egy kitalált települést, Mintafalvát mutatja be.
+Statikus, backend nélküli bemutató weboldal (Next.js, Tailwind CSS), a `site-template` települési sablonjából.
+Nem hivatalos oldal, minden adata minta. Brief: `docs/brief.md`, a fotók forrása: `docs/kepek.md`.
 
 ## Megnézés helyben
 
@@ -12,10 +12,9 @@ npm run dev
 
 Ezután: http://localhost:3000 (magyar) és http://localhost:3000/sk (második nyelv).
 
-A kész, feltölthető oldalt az `npm run build` az `out/` mappába teszi. A buildhez internet kell, mert ekkor
-tölti le a betűtípusokat (a látogató böngészője már nem fordul a Google-höz).
+A kész, feltölthető oldalt az `npm run build` az `out/` mappába teszi.
 
-## Új ügyfél oldala
+## Tartalom átírása
 
 A komponensekhez nem kell nyúlni, ezeket kell átírni:
 
@@ -25,20 +24,25 @@ A komponensekhez nem kell nyúlni, ezeket kell átírni:
 | `content/theme.ts` | Színek, betűtípusok, lekerekítés |
 | `content/ui.ts` | Közös feliratok (gombok, űrlapmezők, hibaüzenetek), ritkán kell módosítani |
 | `public/` | Képek (WebP/AVIF, előre méretezve) és letölthető fájlok |
+| `assets/fonts/` | A két betűtípus (OFL licenc), a magyar és a szlovák betűkre szűkítve |
 | `docs/brief.md` | Az ügyfél briefje |
 
 - **Szekció ki- és bekapcsolása:** `sections` lista, `enabled: true / false`. A menüpontja és a rá mutató
   gombok is eltűnnek. A sorrend a lista sorrendje; a lábléc mindig alul marad.
 - **Második nyelv:** `secondLanguage`. A szöveg `{ hu: "...", sk: "..." }` alakú; ha nincs fordítás, a magyar jelenik meg.
-- **Hiányzó adat:** `[HELYKITÖLTŐ: mi hiányzik]`. Az oldalon sárga kiemeléssel látszik.
+- **Mintaadatok:** az üzleti oldal kérésére (#1 issue) itt kitalált mintaadat van a `[HELYKITÖLTŐ: ...]` helyett.
+  Amíg ez így van, a felső sáv nem kapcsolható ki.
+- **Illusztráció:** `illustration: true` a képnél, ha nem a helyszínen készült. Ez teszi rá a feliratot.
 - **Hiányzó kép:** ha nincs `src`, vagy a kép nem töltődik be, semleges rajz jelenik meg.
 - **Minta tartalom:** `sample: true` az eseménynél és a hírnél. Élesítéskor vegye ki: a minta események a
   dátumuk után is látszanak, a valódiak maguktól eltűnnek.
+- **Betűtípus:** a fájlokban csak a latin alapbetűk, U+00A0–U+017F és a gyakori írásjelek vannak. Más nyelvhez
+  vagy betűhöz a Google Fonts eredetijéből új szűkített WOFF2 kell (pl. `subset-font` csomag, 400–700 vastagság).
 - **Telefonszám:** a látható szöveget (`display`) és a hívott számot (`number`) is át kell írni.
 
 ## Élesítés előtt
 
-1. Nincs az oldalon `[HELYKITÖLTŐ: ...]` és minta tartalom.
+1. Minden mintaadat (elérhetőség, nyitvatartás, események, hírek, képek) valódira cserélve.
 2. `sampleBanner.enabled: false`.
 3. Az ügyfél jóváhagyta: `approvedByClient: true` (addig `noindex`, a Google nem listázza) és `url` kitöltve.
 4. A demó űrlapok (időpontfoglalás, esemény-beküldés, hírlevél) kikapcsolva vagy valódi szolgáltatásra cserélve.

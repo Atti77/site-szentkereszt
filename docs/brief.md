@@ -1,53 +1,40 @@
-# Brief: <vállalkozás neve>
+# Brief: Pilisszentkereszt bemutató oldala
 
-> Ez egy kitöltendő minta. Ügyfél-oldalnál az agent az issue alapján tölti ki.
+Forrás: #1 issue. Látványterv: `NetVibe-Pilisszentkereszt-koncepcio.zip`, `pilisszentkereszt-koncepcio.html`.
 
 ## Kinek készül
-- Név:
-- Típus (település / autószerelő / cukrászda / …):
-- Település:
-- Kik a látogatók / vásárlók:
+- Név: Pilisszentkereszt (szlovákul Mlynky) község önkormányzata
+- Típus: település
+- Kik a látogatók: elsőként a hivatal döntéshozói, később a lakosok és a kirándulók
 
 ## Fő cél
-<hívás, foglalás, rendelés, információ>
+Megmutatni a döntéshozóknak, milyen lenne egy helyen az ügyintézés, az események és a turizmus.
 
 ## Szekciók (sorrend és kapcsolás: `content/site.ts`)
-- [ ] Nyitókép (hero)
-- [ ] Gyorsgombok
-- [ ] Közleménysáv
-- [ ] Események (kategóriák: )
-- [ ] Esemény beküldése (demó űrlap)
-- [ ] Látnivalók
-- [ ] Élő adatok (csak valódi adatforrással!)
-- [ ] Helyi partnerek
-- [ ] Időpontfoglalás (demó űrlap)
-- [ ] Hírek
-- [ ] Szolgáltatások / gyakori ügyek
-- [ ] Letölthető dokumentumok
-- [ ] Galéria
-- [ ] Vélemények (csak valós vélemény!)
-- [ ] Hírlevél (demó űrlap)
-- [ ] Nyitvatartás
-- [ ] Kapcsolat
-- [ ] Térkép, megközelítés
+Nyitókép, gyorsgombok, közlemény, események, esemény-beküldés, Dobogókő (látnivalók és helyi partnerek),
+időpontfoglalás, hírek, hírlevél, hivatal.
+
+Kikapcsolva: élő adatok (nincs valódi adatforrás), vélemények, galéria, térkép, dokumentumok.
 
 ## Nyelvek
-- Második nyelv (nincs / melyik):
-- Ki ellenőrzi a fordítást:
+- Magyar és szlovák. Hiányzó szlovák szövegnél a magyar jelenik meg.
+- Ki ellenőrzi a fordítást: még nyitott.
 
 ## Hangulat
-- Színek:
-- Logó, fotók (van / nincs):
-- Milyen érzést keltsen:
+- Színek: erdőzöld, törtfehér, narancs kiemelés (`content/theme.ts`)
+- Valódi címer nem kerül fel. Fotók: szabadon használhatók, „Illusztráció” felirattal (`docs/kepek.md`)
 
-## Valós adatok (ami megvan)
-- Cím:
-- Telefon:
-- E-mail:
-- Nyitvatartás:
+## Adatok
+Minden adat **minta**, az üzleti oldal kérésére (2026-12-22), sárga helykitöltők nélkül. Ezt a felső sáv jelzi.
 
-## Demó automatizáció
-<pl. foglalás a booking.netvibe.hu-n, chatbot, hűségkártya>
+## Demók
+Időpontfoglalás, esemény-beküldés, hírlevél: egyik sem küld és nem tárol adatot.
+Az esemény-beküldés működése és a hivatali admin a #2 issue része.
 
-## Helykitöltők (még elkérendő adatok)
--
+## Élesítéshez elkérendő valódi adatok
+- A hivatal címe, telefonszáma, e-mail-címe, ügyfélfogadási rendje
+- Címer (használati engedéllyel) és helyi fotók
+- Valódi események, hírek, ügytípusok és időtartamuk
+- Dobogókői leírások, partnerek (hozzájárulással)
+- Letölthető nyomtatványok, az E-önkormányzat portál, a rendeletek és a jegyzőkönyvek elérhetősége
+- Adatkezelési tájékoztató, impresszum
