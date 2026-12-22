@@ -1,0 +1,45 @@
+name: Új funkció
+description: Új funkció vagy fejlesztés kérése
+labels: ["funkcio", "jovahagyasra-var"]
+body:
+  - type: textarea
+    id: osszefoglalo
+    attributes:
+      label: Összefoglaló
+      description: 2-3 mondat, nem technikai. Mit kap a felhasználó, és miért jó neki?
+    validations:
+      required: true
+  - type: textarea
+    id: kinek
+    attributes:
+      label: Kinek
+      description: Kik használják, és mit akarnak elérni?
+  - type: textarea
+    id: folyamat
+    attributes:
+      label: Folyamat
+      description: Lépésről lépésre, a felhasználó szemszögéből.
+  - type: textarea
+    id: szabalyok
+    attributes:
+      label: Üzleti szabályok
+  - type: textarea
+    id: szelsoseges
+    attributes:
+      label: Szélsőséges esetek
+      description: Mi történik, ha rossz adatot ír be, kétszer kattint, nincs internet, másik ügyfél adatát próbálja elérni?
+  - type: textarea
+    id: elfogadas
+    attributes:
+      label: Elfogadási feltételek
+      description: "Ellenőrizhető állítások. Forma: - [ ] Adott <helyzet>, amikor <művelet>, akkor <eredmény>."
+    validations:
+      required: true
+  - type: textarea
+    id: nem-resze
+    attributes:
+      label: Nem része
+  - type: textarea
+    id: nyitott
+    attributes:
+      label: Nyitott kérdések

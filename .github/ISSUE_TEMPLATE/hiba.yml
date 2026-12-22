@@ -1,0 +1,25 @@
+name: Hiba
+description: Valami nem úgy működik, ahogy kellene
+labels: ["hiba", "jovahagyasra-var"]
+body:
+  - type: textarea
+    id: mi-tortent
+    attributes:
+      label: Mi történt?
+    validations:
+      required: true
+  - type: textarea
+    id: mi-kellett-volna
+    attributes:
+      label: Mi kellett volna történjen?
+    validations:
+      required: true
+  - type: textarea
+    id: lepesek
+    attributes:
+      label: Hogyan lehet előidézni?
+      description: Lépések, oldal címe (URL), melyik ügyfél (slug), eszköz, böngésző.
+  - type: textarea
+    id: kepek
+    attributes:
+      label: Képernyőkép, hibaüzenet
